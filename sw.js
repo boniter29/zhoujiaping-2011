@@ -1,7 +1,7 @@
 // Keep only our own project shell. Verified 3D resources are managed by
 // the loader in a separate, content-addressed IndexedDB store.
-const base=self.registration.scope,ns='zhoujiaping:'+new URL(base).pathname+':',key=ns+'8660ed0b64f2e343',home=new URL('index.html',base).href;
-const integrity={"index.html":"8660ed0b64f2e343381696a3db833b47d3cee10d3fe47cc27395c6a55e751f8a","poster.webp":"3e7a886cb804bb66677f403f61829243f9d1193a17b6fe671c050415641f333e","app.webmanifest":"ca2e62b2137807370f924a011b9f84007c71af2ce7f237400014b8cd3ef1deaf","icon192.png":"67236213b0e27a26c061a3a5e454deb280c3dc15c210dcf2ac7c579bd1a4488e","icon512.png":"c06de481d73c5b08ba21114c979d65ace4df39bf576f1df570f04ff2f471dde7"};
+const base=self.registration.scope,ns='zhoujiaping:'+new URL(base).pathname+':',key=ns+'c1956d1345d45955',home=new URL('index.html',base).href;
+const integrity={"index.html":"c1956d1345d45955287c003898f6f7a06dea46f1227b0284c4a49beeac7d730c","poster.webp":"3e7a886cb804bb66677f403f61829243f9d1193a17b6fe671c050415641f333e","app.webmanifest":"ca2e62b2137807370f924a011b9f84007c71af2ce7f237400014b8cd3ef1deaf","icon192.png":"67236213b0e27a26c061a3a5e454deb280c3dc15c210dcf2ac7c579bd1a4488e","icon512.png":"c06de481d73c5b08ba21114c979d65ace4df39bf576f1df570f04ff2f471dde7"};
 async function check(res,expected){
  if(!res||!res.ok||res.redirected)return false;
  let b=await res.clone().arrayBuffer();
@@ -12,7 +12,7 @@ async function remember(cache,path,required){
  let res=await fetch(req,{cache:required?'no-cache':'force-cache',credentials:'omit'});
  if(!await check(res,integrity[path])){
   if(!required)return;
-  res=await fetch(req+'?v=8660ed0b64f2e343',{cache:'no-store',credentials:'omit'});
+  res=await fetch(req+'?v=c1956d1345d45955',{cache:'no-store',credentials:'omit'});
   if(!await check(res,integrity[path]))throw Error('Release unavailable')
  }
  await cache.put(req,res)
@@ -33,7 +33,8 @@ self.addEventListener('fetch',e=>{
  if(e.request.mode==='navigate'&&(!path||path==='index.html')){
   e.respondWith((async()=>{
    let cache=await caches.open(key),stored=await cache.match(home);
-   if(stored&&!u.searchParams.has('v'))return stored;
+   const rev=u.searchParams.get('v');
+   if(stored&&(!rev||rev==='260'||rev==='2.6.0'))return stored;
    try{
     let r=await fetch(e.request);if(r.ok)return r
    }catch{}
