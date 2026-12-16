@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f7f0"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="../icon192.png">
+<title>本机测速 · 周家坪 2011</title>
+<style>
+:root{--paper:#f8f7f0;--ink:#143b32;--mute:#56675f;--line:#d5d9ca;--deep:#103e33;--gold:#f8d9a1;--rust:#884420;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:underline;text-underline-offset:4px}button,select,input{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}button{border:none;background:transparent;padding:0}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ce7428;outline-offset:4px}[hidden]{display:none!important}body.running{overflow:hidden}
+.wrap{width:min(92vw,1060px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:82px;padding-top:env(safe-area-inset-top)}header a{text-decoration:none}.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-family:var(--serif);font-weight:700;letter-spacing:.08em}.brand svg{width:39px}nav{display:flex;align-items:center;gap:24px;font-size:14px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif)}.hero{padding:clamp(20px,4.5vw,54px);padding-right:clamp(18px,3.5vw,44px);border-radius:17px;background:var(--deep);color:var(--paper);display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:6%;box-shadow:0 12px 42px #1c362112}.label{color:var(--gold);font-size:12px;font-weight:650;letter-spacing:.17em}h1{font-size:clamp(30px,3.9vw,47px);line-height:1.36;margin:13px 0 17px;letter-spacing:.02em}.hero p{max-width:36em;color:#e0ebe4;font-size:15px}.tiny,.hero .tiny{font-size:13px;color:#bdd1c7;margin-top:13px}label{display:flex;gap:9px;align-items:center;margin-top:23px;font-size:15px;cursor:pointer}input{accent-color:var(--gold);width:19px;height:19px;margin:0}
+.go{background:var(--gold);display:flex;align-items:center;justify-content:space-between;color:var(--ink);border-radius:8px;font-weight:700;width:100%;text-align:left;padding:13px 18px;margin-top:15px;font-size:17px}.go span{font-size:24px;line-height:1}.go:hover{background:#ffe6b6}.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}.views a{position:relative;overflow:hidden;display:block;aspect-ratio:1.16;border-radius:6px;background:#244b3d}.views img{display:block;object-fit:cover;width:100%;height:100%}.views span{position:absolute;inset:auto 0 0;padding:24px 10px 9px;background:linear-gradient(transparent,#082619c9);font-weight:600;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0 30px;border-top:1px solid var(--line);gap:3%;margin:34px 0 0}.info article+article{border-left:1px solid var(--line);padding-left:9%}.info p,.muted,footer{color:var(--mute);font-size:14px;margin-top:6px}.info h3{font-size:16px}
+#result{scroll-margin-top:13px;padding:26px 0 0}h2{font-size:29px}.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:12px 0 2px;font-size:13px;color:var(--mute)}.stat b{color:var(--ink);font-size:23px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0 15px}td,th{border-bottom:1px solid var(--line);text-align:right;padding:11px 8px 10px;line-height:1.5}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--mute);font-size:13px}td:last-child,th:last-child{padding-right:0}td:nth-child(2){font-weight:700}td a{text-decoration-color:#9db5a9}footer{padding:17px 0 max(32px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.actions>*{color:var(--ink);border:1px solid #719588;border-radius:6px;padding:7px 13px;text-decoration:none;font-size:14px}.actions a{background:var(--deep);color:white;border-color:var(--deep)}#advice,#error{padding:15px 18px;background:#e5ebdf;border-radius:8px;margin:12px 0}#error{background:#f9e5cb;color:#71340e}
+#stage{position:fixed;inset:0;z-index:5;background:var(--deep);overflow:hidden}iframe{width:100%;height:100%;border:0;pointer-events:none;position:absolute;inset:0}.pill{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94%,500px);padding:12px 12px 12px 16px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,49,40,.96);box-shadow:0 4px 20px #031b1450;gap:12px;color:white;overflow:hidden}.pill p{font-weight:600;line-height:1.5}.pill small{color:#cbdbd0}.pill button{background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:7px;flex:none;font-weight:600}.pill:after{content:"";position:absolute;bottom:0;left:0;width:var(--pct,0%);height:3px;background:var(--gold)}#fallback{width:100%;height:100%;display:grid;place-items:center;color:white}
+@media(max-width:760px){.wrap{width:91vw}header{min-height:65px}.brand{font-size:21px;gap:7px}.brand svg{width:30px}nav{gap:17px;font-size:13px}.hero{grid-template-columns:1fr;gap:20px;border-radius:12px}.views{grid-template-columns:repeat(4,1fr);gap:4px}.views a{aspect-ratio:1.1}.views span{font-size:12px;padding:22px 3px 5px;text-align:center}.hero .tiny{font-size:12px}h1{margin:10px 0 11px}.info{grid-template-columns:1fr;gap:15px;margin-top:19px;padding:18px 0}.info article+article{border:none;padding-left:0}.info p{margin-top:2px;font-size:13px}.counters{grid-template-columns:1fr 1fr;gap:5px 12px}.stat{padding:8px 0}.stat b{font-size:21px}table{font-size:13px}td,th{padding:10px 3px}th{font-size:12px}.actions>*{font-size:13px}.pill{font-size:14px}footer{font-size:12px}#result{padding-top:20px}.muted{font-size:13px}.rescol{display:none}}
+@media(max-width:376px){.brand{font-size:18px}.brand svg{width:24px}.wrap{width:93%}nav{gap:11px;font-size:12px}.hero{padding:17px}h1{font-size:27px}.hero p{font-size:14px}table{font-size:12px}.views span{font-size:11px}.actions>*{font-size:12px;padding:8px 9px}}
+</style>
+<body>
+<header class="wrap"><a class="brand" href="./"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26h42L29 16H16L3 26ZM10 26v14m28-14v14M5 40h38M18 40V29h12v11M7 17h34L25 7h-2L7 17ZM13 17l-1 4m23-4 1 4M24 29v11"/></svg>周家坪</a><nav><a href="./">选个起点</a><a href="../?v=270#23">进入漫游 ↗</a></nav></header>
+<main class="wrap">
+<section class="hero" id="home">
+<div><div class="label">本机测速　/　2.7.0</div>
+<h1>走进街巷，试试流畅度</h1>
+<p>打开真实三维场景，依次在四个地点转头。记录首次可走动的时间和画面的绘制速度。请保持前台，测试中可以随时退出。</p>
+<label><input type="checkbox" id="hd">等高清材质全部载入后再测</label>
+<button class="go" id="run">开始本机测试<span>→</span></button>
+<p class="tiny" id="estimate" aria-live="polite">预览模式需约 1.18 MB 启动资源。载入后取样约 15 秒。已缓存资源会复用。</p>
+</div>
+<div class="views" aria-label="测试地点，点击可查看起点"><a href="./#p23"><img src="views/t23.webp" alt=""><span>新华巷</span></a><a href="./#p13"><img src="views/t13.webp" alt=""><span>医院家属区</span></a><a href="./#p20"><img src="views/t20.webp" alt=""><span>人民银行</span></a><a href="./#p1"><img src="views/t1.webp" alt=""><span>中学侧门</span></a></div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section id="result" tabindex="-1" hidden>
+<h2>本次实测</h2><p class="muted" id="context"></p>
+<div class="counters" id="counters"></div>
+<table><thead><tr><th>起点</th><th>帧 / 秒</th><th>95% 帧间隔<br>不超过</th><th>超 50 ms<br>次数</th><th class="rescol">绘制分辨率</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="advice"></p><p class="muted" id="detail"></p><p class="muted">统计主视角绘制调用的完成间隔。显示器刷新、系统节能与页面合成都会影响观感，这里无法测量屏幕实际亮起的时间。</p>
+<div class="actions"><a id="play" href="../?v=270#23">去新华巷漫游 ↗</a><button id="copy">复制结果</button><button id="save">保存记录</button><button id="again">再测一次</button></div>
+<p id="hint" class="muted" role="status"></p></section>
+<section class="info">
+<article><h3>看启动时间</h3><p>从请求漫游页到第一帧可操作。高清完成时间也从同一次请求开始计，不需要把两项相加。</p></article>
+<article><h3>看转头是否顺畅</h3><p>每处预热约半秒，再记录三秒。帧间隔越短越平稳。间隔超过 50 毫秒时，转头可能出现停顿。</p></article>
+<article><h3>记录只留在本机</h3><p>仅请求正常漫游所需的网页和素材。测速结果不上传，刷新后清空。需要留存时，可保存到本机。</p></article>
+</section></main>
+<footer class="wrap">周家坪约 2011 年三维重建　·　<a href="./">返回起点目录</a>　·　<a href="../NOTICE.txt">素材与署名</a></footer>
+<div id="stage" role="dialog" aria-modal="true" aria-label="测试进行中" hidden><div id="fallback">正在打开周家坪…</div><div class="pill" id="pill"><div><p id="phase" role="status">正在准备</p><small id="subphase"></small></div><button id="halt">退出</button></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),mb=n=>(n/1e6).toFixed(2)+' MB',sec=n=>(n/1000).toFixed(2)+' 秒',now=()=>performance.now();
+const steps=[[23,'新华巷末端','新华巷'],[13,'医院家属区入口','医院家属区'],[20,'人民银行家属院','人民银行'],[1,'南郑中学侧门','中学侧门']];
+const delay=ms=>new Promise(done=>setTimeout(done,ms)),frame=()=>new Promise(done=>requestAnimationFrame(done));
+let active=null,last=null;
+$('hd').onchange=()=>{$('estimate').textContent=$('hd').checked?'首次约 54 或 82 MB，视浏览器支持的材质而定。建议使用 Wi-Fi。载入后取样约 15 秒。':'预览模式需约 1.18 MB 启动资源。载入后取样约 15 秒。已缓存资源会复用。'};
+function show(msg,hint,pct){
+ if($('phase').textContent!==msg)$('phase').textContent=msg;
+ if($('subphase').textContent!==hint)$('subphase').textContent=hint;
+ $('pill').style.setProperty('--pct',Math.max(0,Math.min(100,pct)).toFixed(1)+'%');
+}
+function finish(reason,focus=true){
+ if(!active)return;
+ let job=active;active=null;
+ clearTimeout(job.watch);
+ try{job.restore?.()}catch{}
+ try{job.frame.remove()}catch{}
+ $('stage').hidden=true;document.body.classList.remove('running');
+ for(let el of document.querySelectorAll('body>header,body>main,body>footer'))el.inert=false;
+ if(reason){
+  $('error').textContent=reason;$('error').hidden=false;
+  if(focus){$('run').focus({preventScroll:true});$('error').scrollIntoView({block:'nearest'})}
+ }
+}
+function guard(job){
+ if(active!==job)throw Error('已结束');
+ if(document.hidden)throw Error('页面已退到后台，取样已停止。请保持本页可见后重试。');
+}
+async function waitScene(job){
+ let frame=job.frame,lastText=0;
+ while(true){
+  guard(job);
+  let w=frame.contentWindow,r;
+  try{r=w?.loadReport}catch{throw Error('本机无法打开内嵌漫游，请从右上角直接进入。')}
+  if(!r){await delay(100);continue}
+  if(r.version!=='2.7.0')throw Error('页面和场景版本不一致，请刷新页面再试。');
+  if(r.phase==='error'||r.phase==='interrupted')throw Error('场景启动中断。请检查网络和浏览器的 WebGL 支持，再试一次。');
+  if(r.hdStatus==='error'&&job.hd)throw Error('高清资源未能完全载入，本次未计为高清测试。可重新测试以复用已保存的分片。');
+  if(w.ready&&w.walkTest){
+   if(!job.hiddenHUD){w.document.getElementById('hud').style.display='none';job.hiddenHUD=true}
+   if(!job.hd&&r.hdStatus==='paused')return w;
+   if(job.hd&&r.hdStatus==='paused'&&!job.resumed){job.resumed=true;w.document.getElementById('detail25').click()}
+   if(job.hd&&r.complete&&r.hdStatus==='complete'&&r.hdApplied===r.hdFiles&&r.hdBytes===r.hdSize)return w;
+   if(!job.hd&&r.hdStatus==='complete')throw Error('当前页面已经载入高清资源，请选择高清测试。');
+  }
+  if(now()-lastText>125){
+   lastText=now();let loaded=r.coreBytes||0,total=r.coreSize||1180376;
+   if(!w.ready||!job.hd)show(loaded>=total?'正在生成街巷':'正在核对启动资源',mb(loaded)+' / '+mb(total),100*loaded/total);
+   else show('正在载入高清材质',mb(r.hdBytes)+' / '+mb(r.hdSize)+' · '+r.hdApplied+' / '+r.hdFiles+' 项',100*r.hdBytes/r.hdSize);
+  }
+  await delay(110)
+ }
+}
+function collect(r){
+ let o={};for(const k of ['version','readyMs','hdReadyMs','coreBytes','network','cached','retries','failedCache','hdStatus','hdSize','hdBytes','hdParts','hdApplied','hdFiles','profile','quality','store','resolution','complete'])o[k]=r[k];
+ return o
+}
+async function run(){
+ if(active)return;
+ if(location.protocol==='file:'){$('error').textContent='测速需要与三维场景部署在同一网站。请从周家坪在线目录打开本页。';$('error').hidden=false;return}
+ const hd=$('hd').checked;
+ $('error').hidden=true;$('result').hidden=true;$('hint').textContent='';last=null;
+ const el=document.createElement('iframe');
+ el.title='按四个起点依次测试的三维漫游';el.tabIndex=-1;el.setAttribute('aria-hidden','true');
+ const job=active={frame:el,hd,start:now()};show('正在打开新华巷',hd?'等待全套高清资源':'启动后测试预览画面',0);
+ $('stage').hidden=false;document.body.classList.add('running');
+ for(let it of document.querySelectorAll('body>header,body>main,body>footer'))it.inert=true;
+ $('halt').focus({preventScroll:true});
+ el.src='../?v=270'+(hd?'':'&detail=pause')+'#23';
+ $('stage').insertBefore(el,$('pill'));
+ job.watch=setTimeout(()=>{if(active===job)finish('等待时间过长。已核对的分片可在重试时复用。')},hd?900000:130000);
+ try{
+  const w=await waitScene(job);guard(job);
+  const t=w.walkTest,api=t.renderer,raw=api.render,g=api.getContext(),times=[];
+  if(!w.ready||!t||!api||g.isContextLost())throw Error('三维图形暂时不可用，请关闭其他占用较大内存的标签后重试。');
+  const data={at:new Date().toISOString(),mode:hd?'full':'preview',viewport:[w.innerWidth,w.innerHeight],load:collect(w.loadReport),rows:[]};
+  api.render=function(s,c){const v=raw.apply(this,arguments);if(s===t.scene&&c===t.cam)times.push(now());return v};
+  job.restore=()=>{api.render=raw};
+  const initialW=w.innerWidth,initialH=w.innerHeight;
+  for(let nth=0;nth<steps.length;nth++){
+   guard(job);
+   let [i,name]=steps[nth];
+   t.jump(i);let pose=t.get();
+   if(pose.current!==i)throw Error('地点切换没有完成，请重试。');
+   const start=now();let cur=start,base=0,mark=0;
+   const turn=()=>{let u=(cur-start)/3900;t.look(pose.x,pose.z,pose.y,pose.yaw+.50*Math.sin(2*Math.PI*u),pose.pitch+.055*Math.sin(4*Math.PI*u))};
+   const advance=async()=>{
+    guard(job);
+    if(g.isContextLost())throw Error('测试中图形上下文丢失，已停止记录。');
+    if(w.innerWidth!==initialW||w.innerHeight!==initialH)throw Error('显示区域发生变化。请保持相同的窗口大小和屏幕方向再测一次。');
+    turn();await frame();guard(job);cur=now();
+    if(cur-mark>=150){mark=cur;show((nth+1)+' / 4　'+name,base?'正在转头 · 采集画面间隔':'正在准备视角',25*(nth+(base?Math.min(1,(cur-base)/3000):0)))}
+   };
+   while(cur-start<480)await advance();
+   base=cur;times.length=0;
+   while(cur-base<3000)await advance();
+   let n=times.length,duration=times[n-1]-times[0];
+   if(n<3||!Number.isFinite(duration)||duration<1500)throw Error('可见画面样本不足，无法可靠地计算帧率。请确认三维画面正常显示。');
+   let gaps=times.slice(1).map((v,i)=>v-times[i]).sort((a,b)=>a-b),percentile=p=>+gaps[Math.max(0,Math.ceil(gaps.length*p)-1)].toFixed(2);
+   let gl=g.getError();if(gl!==g.NO_ERROR)throw Error('图形绘制发生错误，已停止测试。建议使用系统浏览器重试。');
+   data.rows.push({index:i,name,frames:n,sampleMs:+duration.toFixed(1),fps:+(1000*(n-1)/duration).toFixed(1),medianMs:percentile(.5),p95Ms:percentile(.95),maxMs:percentile(1),longFrames:gaps.filter(x=>x>50).length,resolution:[g.drawingBufferWidth,g.drawingBufferHeight],gl});
+  }
+  guard(job);data.elapsedMs=Math.round(now()-job.start);data.load=collect(w.loadReport);
+  if(!job.hd&&data.load.hdBytes>0)throw Error('预览时材质发生变化，本次测试作废。请重试。');
+  finish('');last=data;present(data);
+ }catch(e){if(active===job)finish(e.message||'未能完成测试，请重试。')}
+}
+function create(tag,text,cls){let el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+function present(d){
+ const hd=d.mode==='full',L=d.load;
+ const kind=hd?(L.profile==='gpu'?'高清 · ASTC':'高清 · 原图'):'预览 · 暂缓高清';
+ $('context').textContent=kind+'　/　'+d.viewport.join(' × ')+'　/　测试总计 '+sec(d.elapsedMs);
+ $('counters').replaceChildren(...[['可以走动',sec(L.readyMs)],['高清完成',hd?sec(L.hdReadyMs):'本次暂缓'],['复用本机分片',mb(L.cached)],['读取外部分片',mb(L.network)]].map(([k,v])=>{const el=create('div',k,'stat');el.append(create('b',v));return el}));
+ let body=$('rows');body.replaceChildren();
+ for(let item of d.rows){
+  const row=create('tr'),name=create('td'),link=create('a',steps.find(e=>e[0]===item.index)[2]);link.href='../?v=270'+(hd?'':'&detail=pause')+'#'+item.index;
+  name.append(link);row.append(name,create('td',item.fps.toFixed(1)),create('td',item.p95Ms.toFixed(1)+' ms'),create('td',String(item.longFrames)),create('td',item.resolution.join(' × '),'rescol'));body.append(row)
+ }
+ const slow=d.rows.slice().sort((a,b)=>a.fps-b.fps)[0],stutter=d.rows.reduce((s,q)=>s+q.longFrames,0);
+ $('advice').textContent='本次最低为'+slow.name+'，平均每秒 '+slow.fps.toFixed(1)+' 帧。'+(slow.fps<25||stutter>8?'测试中有明显停顿，建议先用暂缓高清的入口，关闭其他占用内存的页面。':stutter?'有 '+stutter+' 次画面间隔超过 50 毫秒，建议在常用的屏幕方向再测一次。':hd?'四处转头都未记录到超过 50 毫秒的间隔。可从下方进入高清漫游。':'本次没有记录到超过 50 毫秒的间隔。勾选高清再测，可核对材质载入后的表现。');
+ $('detail').textContent=(hd?'已应用 '+L.hdApplied+' / '+L.hdFiles+' 项高清资源，核对 '+L.hdParts+' 个高清分片。':'本次仅测启动预览，未加载高清材质。')+'外部分片包括浏览器可能复用的 HTTP 缓存，数值不含页面、重试和传输开销。';
+ $('play').href='../?v=270'+(hd&&slow.fps>=25&&stutter<=8?'':'&detail=pause')+'#23';
+ $('result').hidden=false;$('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})
+}
+$('copy').onclick=async()=>{
+ if(!last)return;
+ let text=['周家坪 · '+last.load.version,$('context').textContent,...[...$('counters').children].map(z=>z.textContent),...last.rows.map(q=>q.name+'　'+q.fps+' 帧/秒　P95 '+q.p95Ms+' ms　超过 50 ms 共 '+q.longFrames+' 次　'+q.resolution.join('×'))].join('\n');
+ try{await navigator.clipboard.writeText(text);$('hint').textContent='本次测速记录已复制。'}catch{window.prompt('请复制测速记录',text)}
+};
+$('save').onclick=()=>{
+ if(!last)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.download='周家坪-本机测速-'+last.at.slice(0,19).replace(/:/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('run').onclick=run;$('again').onclick=()=>{$('home').scrollIntoView();$('hd').focus({preventScroll:true})};
+$('halt').onclick=()=>finish('已退出测试，已保存的漫游分片可以继续使用。');
+addEventListener('keydown',e=>{if(active&&e.key==='Escape')$('halt').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish('页面已退到后台，测试已停止。请保持本页可见后重试。',false)});
+addEventListener('pagehide',()=>finish('测试已结束。',false));
+</script></body></html>
