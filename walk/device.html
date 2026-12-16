@@ -19,10 +19,10 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 .format a[aria-current]{color:#103d34;background:#d0e2cd;font-weight:640}label{margin-top:14px}
 </style>
 <body>
-<header class="wrap"><a class="brand" href="./"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26h42L29 16H16L3 26ZM10 26v14m28-14v14M5 40h38M18 40V29h12v11M7 17h34L25 7h-2L7 17ZM13 17l-1 4m23-4 1 4M24 29v11"/></svg>周家坪</a><nav><a href="./">选个起点</a><a href="../?v=270#23">进入漫游 ↗</a></nav></header>
+<header class="wrap"><a class="brand" href="places.html"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26h42L29 16H16L3 26ZM10 26v14m28-14v14M5 40h38M18 40V29h12v11M7 17h34L25 7h-2L7 17ZM13 17l-1 4m23-4 1 4M24 29v11"/></svg>周家坪</a><nav><a href="places.html">选个起点</a><a href="./?v=280#23">进入漫游 ↗</a></nav></header>
 <main class="wrap">
 <section class="hero" id="home">
-<div><div class="label"><span id="edition">本机测速　/　2.7.0</span></div>
+<div><div class="label"><span id="edition">本机测速　/　2.8.0</span></div>
 <h1>走进街巷，试试流畅度</h1>
 <p>打开真实三维场景，依次在四个地点转头。记录首次可走动的时间和画面的绘制速度。请保持前台，测试中可以随时退出。</p>
 <div class="format" aria-label="选择资源加载方式"><a href="../go/device.html?fast=1" id="basic">上版实测</a><a href="device.html" id="combined">紧凑版</a></div>
@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <button class="go" id="run">开始本机测试<span>→</span></button>
 <p class="tiny" id="estimate" aria-live="polite">预览模式需约 1.18 MB 启动资源。载入后取样约 15 秒。已缓存资源会复用。</p>
 </div>
-<div class="views" aria-label="测试地点，点击可查看起点"><a href="./#p23"><img src="views/t23.webp" alt=""><span>新华巷</span></a><a href="./#p13"><img src="views/t13.webp" alt=""><span>医院家属区</span></a><a href="./#p20"><img src="views/t20.webp" alt=""><span>人民银行</span></a><a href="./#p1"><img src="views/t1.webp" alt=""><span>中学侧门</span></a></div>
+<div class="views" aria-label="测试地点，点击可查看起点"><a href="places.html#p23"><img src="../go/views/t23.webp" alt=""><span>新华巷</span></a><a href="places.html#p13"><img src="../go/views/t13.webp" alt=""><span>医院家属区</span></a><a href="places.html#p20"><img src="../go/views/t20.webp" alt=""><span>人民银行</span></a><a href="places.html#p1"><img src="../go/views/t1.webp" alt=""><span>中学侧门</span></a></div>
 </section>
 <p id="error" role="alert" hidden></p>
 <section id="result" tabindex="-1" hidden>
@@ -38,14 +38,14 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <div class="counters" id="counters"></div>
 <table><thead><tr><th>起点</th><th>帧 / 秒</th><th>95% 帧间隔<br>不超过</th><th>超 50 ms<br>次数</th><th class="rescol">绘制分辨率</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="advice"></p><p class="muted" id="detail"></p><p class="muted">统计主视角绘制调用的完成间隔。显示器刷新、系统节能与页面合成都会影响观感，这里无法测量屏幕实际亮起的时间。</p>
-<div class="actions"><a id="play" href="../?v=270#23">去新华巷漫游 ↗</a><button id="copy">复制结果</button><button id="save">保存记录</button><button id="again">再测一次</button></div>
+<div class="actions"><a id="play" href="./?v=280#23">去新华巷漫游 ↗</a><button id="copy">复制结果</button><button id="save">保存记录</button><button id="again">再测一次</button></div>
 <p id="hint" class="muted" role="status"></p></section>
 <section class="info">
 <article><h3>看启动时间</h3><p>从请求漫游页到第一帧可操作。高清完成时间也从同一次请求开始计，不需要把两项相加。</p></article>
 <article><h3>看转头是否顺畅</h3><p>每处预热约半秒，再记录三秒。帧间隔越短越平稳。间隔超过 50 毫秒时，转头可能出现停顿。</p></article>
 <article><h3>记录只留在本机</h3><p>仅请求正常漫游所需的网页和素材。测速结果不上传，刷新后清空。需要留存时，可保存到本机。</p></article>
 </section></main>
-<footer class="wrap">周家坪约 2011 年三维重建　·　<a href="./">返回起点目录</a>　·　<a href="../NOTICE.txt">素材与署名</a></footer>
+<footer class="wrap">周家坪约 2011 年三维重建　·　<a href="places.html">返回起点目录</a>　·　<a href="../NOTICE.txt">素材与署名</a></footer>
 <div id="stage" role="dialog" aria-modal="true" aria-label="测试进行中" hidden><div id="fallback">正在打开周家坪…</div><div class="pill" id="pill"><div><p id="phase" role="status">正在准备</p><small id="subphase"></small></div><button id="halt">退出</button></div></div>
 <script>
 'use strict';
