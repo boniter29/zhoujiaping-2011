@@ -1,27 +1,51 @@
-// Application shell only. Payloads are individually SHA-256 checked and persisted by the town in IndexedDB.
-const scope=self.registration.scope;
-const code='zhoujiaping:'+new URL(scope).pathname+':',version=code+'7e9ac5ff6c18406b2f94';
-const entry=new URL('index.html',scope).href;
-const checksum=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(n=>n.toString(16).padStart(2,'0')).join('');
+// Keep only our own project shell. Verified 3D resources are managed by
+// the loader in a separate, content-addressed IndexedDB store.
+const base=self.registration.scope,ns='zhoujiaping:'+new URL(base).pathname+':',key=ns+'9c26f03473d03db4',home=new URL('index.html',base).href;
+const integrity={"index.html":"9c26f03473d03db40275755b46d5e0e45966c54237b9834cdffdba408589ea29","poster.webp":"3e7a886cb804bb66677f403f61829243f9d1193a17b6fe671c050415641f333e","app.webmanifest":"ca2e62b2137807370f924a011b9f84007c71af2ce7f237400014b8cd3ef1deaf","icon192.png":"67236213b0e27a26c061a3a5e454deb280c3dc15c210dcf2ac7c579bd1a4488e","icon512.png":"c06de481d73c5b08ba21114c979d65ace4df39bf576f1df570f04ff2f471dde7"};
+async function check(res,expected){
+ if(!res||!res.ok||res.redirected)return false;
+ let b=await res.clone().arrayBuffer();
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),i=>i.toString(16).padStart(2,'0')).join('')===expected
+}
+async function remember(cache,path,required){
+ let req=new URL(path,base).href;
+ let res=await fetch(req,{cache:required?'no-cache':'force-cache',credentials:'omit'});
+ if(!await check(res,integrity[path])){
+  if(!required)return;
+  res=await fetch(req+'?v=9c26f03473d03db4',{cache:'no-store',credentials:'omit'});
+  if(!await check(res,integrity[path]))throw Error('Release unavailable')
+ }
+ await cache.put(req,res)
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const r=await fetch(entry,{cache:'no-store',credentials:'same-origin'});
- if(!r.ok||r.redirected||await checksum(await r.clone().arrayBuffer())!=='7e9ac5ff6c18406b2f940c3f15409967613643f1ff592f27aa5778e76a3d392a')throw Error('Application shell changed');
- const cache=await caches.open(version);await cache.put(entry,r);await self.skipWaiting()
+ let cache=await caches.open(key);
+ await remember(cache,'index.html',true);await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith(code)&&k!==version)await caches.delete(k);
- await self.clients.claim()
+ for(let q of await caches.keys())if(q.startsWith(ns)&&q!==key)await caches.delete(q);
+ await self.clients.claim();
+ let cache=await caches.open(key);
+ await Promise.allSettled(['poster.webp','app.webmanifest','icon192.png','icon512.png'].map(n=>remember(cache,n,false)))
 })()));
 self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url);
- if(e.request.method!=='GET'||e.request.mode!=='navigate'||(u.origin+u.pathname!==scope&&u.origin+u.pathname!==entry)||u.search)return;
- e.respondWith((async()=>{
-  try{
-   const ctl=new AbortController(),tid=setTimeout(()=>ctl.abort(),8500);
+ let u=new URL(e.request.url);if(e.request.method!=='GET'||!u.href.startsWith(base))return;
+ let path=(u.origin+u.pathname).slice(base.length);
+ if(e.request.mode==='navigate'&&(!path||path==='index.html')){
+  e.respondWith((async()=>{
+   let cache=await caches.open(key),stored=await cache.match(home);
+   if(stored&&!u.searchParams.has('v'))return stored;
    try{
-    const r=await fetch(e.request,{signal:ctl.signal});if(r.status<500)return r
-   }finally{clearTimeout(tid)}
-  }catch{}
-  return await (await caches.open(version)).match(entry)||Response.error();
+    let r=await fetch(e.request);if(r.ok)return r
+   }catch{}
+   return stored||Response.error()
+  })());return
+ }
+ if(!Object.prototype.hasOwnProperty.call(integrity,path)||path==='index.html')return;
+ e.respondWith((async()=>{
+  let cache=await caches.open(key),req=new URL(path,base).href;
+  let r=await cache.match(req);
+  if(!r){r=await fetch(e.request);if(await check(r,integrity[path]))await cache.put(req,r.clone())}
+  return r
  })())
 })
+
