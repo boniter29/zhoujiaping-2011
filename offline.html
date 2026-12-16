@@ -62,6 +62,11 @@
 @media(prefers-reduced-motion:reduce){#fill{transition:none}}
 
 
+#retry27{margin:15px 0 0;display:flex;gap:18px 22px;flex-wrap:wrap;font-size:13px}#retry27[hidden]{display:none}
+#retry27 a{color:#f4dfb4;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px}
+#export27 a{color:#204f3b;text-decoration:underline;text-underline-offset:3px;font-size:15px;line-height:2.4}
+#store27{display:block;line-height:1.6;font-size:13px;color:#576b5d}
+@media(max-height:510px){#load{overflow-y:auto}#load section{padding-block:12px}#load #retry27{margin:0}}
 </style></head><body>
 <div id="game"><canvas id="scene" tabindex="0"></canvas>
 <div id="hud" hidden>
@@ -74,9 +79,9 @@
 <div id="foot"><button id="loc">去往</button><button id="guide">带路</button><button id="src">考证</button><button id="weather">光影</button><button id="help">操作</button><button id="hide">隐藏</button></div>
 <button hidden id="detail25" aria-label="画面与高清资源下载进度"><span>高清</span></button><div id="credit">© OpenStreetMap 贡献者 · GBA / Zhu 等 · Poly Haven</div></div>
 <aside id="drawer" hidden><header><h2></h2><button id="close" aria-label="关闭">×</button></header><article></article></aside></div>
-<div id="load"><section><small>陕西汉中　／　南郑县城关镇</small><h1>周家坪</h1><p>约 2011 年 · 街巷复原随身版　v2.6.0</p><div id="bar"><div id="fill"></div></div><p id="status" role="status">正在读取资源清单</p><p id="ledger"></p><p id="downloads"></p><button hidden id="go">从已校验的分片继续</button></section></div>
+<div id="load"><section><small>陕西汉中　／　南郑县城关镇</small><h1>周家坪</h1><p>约 2011 年 · 街巷复原随身版　v2.7.0</p><div id="bar"><div id="fill"></div></div><p id="status" role="status">正在读取资源清单</p><p id="ledger"></p><p id="downloads"></p><button hidden id="go">从已校验的分片继续</button><div hidden id="retry27"><a id="alt27" href="./offline.html?v=270">试试单文件入口</a><a href="./download.html?v=270">保存完整离线版</a></div></section></div>
 <script>
-const $=id=>document.getElementById(id),V='2.6.0',manifest={"packs":{"appearance":{"sha":"b7f8dd46a9a3acaab83a231db22745b177b8ad5e5a9af76d8cd54078d93cfe62","n":440070,"mode":"texture","index":[{"name":"asphalt_02_diff_2k.jpg","w":448,"h":448,"length":46960,"fmt":"image/webp"},{"name":"asphalt_02_nor_gl_2k.jpg","w":200,"h":200,"length":362,"fmt":"image/webp"},{"name":"brick_wall_02_diff_2k.jpg","w":448,"h":448,"length":42432,"fmt":"image/webp"},{"name":"brick_wall_02_nor_gl_2k.jpg","w":200,"h":200,"length":3264,"fmt":"image/webp"},{"name":"concrete_floor_02_diff_2k.jpg","w":320,"h":320,"length":22094,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_diff_2k.jpg","w":320,"h":320,"length":1510,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_nor_gl_2k.jpg","w":200,"h":200,"length":258,"fmt":"image/webp"},{"name":"floor_pavement_diff_2k.jpg","w":320,"h":320,"length":5834,"fmt":"image/webp"},{"name":"floor_pavement_nor_gl_2k.jpg","w":200,"h":200,"length":1358,"fmt":"image/webp"},{"name":"grass_ground_diff_2k.jpg","w":320,"h":320,"length":6698,"fmt":"image/webp"},{"name":"grey_plaster_diff_2k.jpg","w":320,"h":320,"length":13084,"fmt":"image/webp"},{"name":"grey_plaster_nor_gl_2k.jpg","w":200,"h":200,"length":226,"fmt":"image/webp"},{"name":"grey_roof_tiles_diff_2k.jpg","w":448,"h":448,"length":35160,"fmt":"image/webp"},{"name":"grey_roof_tiles_nor_gl_2k.jpg","w":200,"h":200,"length":4474,"fmt":"image/webp"},{"name":"pavement_02_diff_2k.jpg","w":320,"h":320,"length":20644,"fmt":"image/webp"},{"name":"pavement_02_nor_gl_2k.jpg","w":200,"h":200,"length":716,"fmt":"image/webp"},{"name":"wood_planks_grey_diff_2k.jpg","w":320,"h":320,"length":8272,"fmt":"image/webp"},{"name":"island_tree_03_leaves_diff_2k.jpg","w":512,"h":512,"length":7420,"fmt":"image/webp"},{"name":"island_tree_03_leaves_alpha_2k.jpg","w":512,"h":512,"length":7316,"fmt":"image/webp"},{"name":"shrub_03_diff_2k.jpg","w":320,"h":320,"length":8718,"fmt":"image/webp"},{"name":"shrub_03_alpha_2k.jpg","w":320,"h":320,"length":8186,"fmt":"image/webp"},{"name":"flower_gazania_diff_2k.jpg","w":320,"h":320,"length":14198,"fmt":"image/webp"},{"name":"flower_gazania_alpha_2k.jpg","w":320,"h":320,"length":13310,"fmt":"image/webp"},{"name":"grass_medium_02_diff_2k.jpg","w":320,"h":320,"length":4786,"fmt":"image/webp"},{"name":"grass_medium_02_alpha_2k.jpg","w":320,"h":320,"length":6012,"fmt":"image/webp"},{"name":"fern_02_diff_2k.jpg","w":320,"h":320,"length":4520,"fmt":"image/webp"},{"name":"fern_02_alpha_2k.jpg","w":320,"h":320,"length":13226,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_diff_2k.jpg","w":512,"h":512,"length":38090,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_alpha_2k.jpg","w":512,"h":512,"length":54142,"fmt":"image/webp"},{"name":"bark_platanus_diff_2k.jpg","w":320,"h":320,"length":16302,"fmt":"image/webp"},{"name":"industrial_sunset_puresky.sky","w":640,"h":161,"length":5296,"fmt":"image/webp"},{"name":"kloofendal_38d_partly_cloudy_puresky.sky","w":1024,"h":257,"length":19660,"fmt":"image/webp"},{"name":"kloofendal_overcast_puresky.sky","w":640,"h":161,"length":3766,"fmt":"image/webp"},{"name":"qwantani_dawn_puresky.sky","w":640,"h":161,"length":1776,"fmt":"image/webp"}],"blocks":[{"sha":"4bd9534ab5e8574a8c21672bb0e7b35fb192a61cc8afec7b7654c50639ee5802","n":146690},{"sha":"dd0db226e9ef4b10b01e587e911f3114096c2e4065f6c5531b77edbf24e892ed","n":146690},{"sha":"8c88ed30173abf582a6e90ed6d1bec0787c019382965ef78ae695d5e7bc17d4e","n":146690}]},"city":{"sha":"7052948021c4ad8271adedf435db279dbfb599bd083d0acc9c74942a1ffa67d3","n":324850,"mode":"gz","blocks":[{"sha":"aa71b4225c95af6deb356f4f072c2bdeee58d092901bf79fc7e5abae6a7a543c","n":162425},{"sha":"6dc55098efb84bb25e0c7bbdecf73376132d4cd8a2aba553bdd8a1f894c587b0","n":162425}]},"earth":{"n":30869,"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","mode":"gz","dims":100,"full":"c38688cb6de509363dc3602b8132fe7885c7b73d9bc15ddfb89c23ab52e75f3f","blocks":[{"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","n":30869}]},"library":{"sha":"153010bc7122b490b74354dcaad2baabb18c2cab3b0c522e863657a37c922cad","n":167238,"mode":"gz","blocks":[{"sha":"e2e948f12fb3dc381251097de0b1aca1c371dab05f7f3d9f0bb49539ca6613ec","n":83619},{"sha":"e4a15a8ea3eddf91eda3d864b50dfa11eb84cf3565a0095c0022fed19d97f791","n":83619}]},"scene":{"mode":"gz","sha":"960a0754fdf1884f6671e1376f5b7d8a3550d754b733fc4c441d4758e508354e","n":217349,"blocks":[{"sha":"ff5c6bd75ace202af7d8142625428bf6ab8059060e48d9b34dfca5d5a7b0437f","n":108675},{"sha":"2f50c748ce35e8359374cb23a8da35839e879238d8882d18e0fb5f2d71ff8c43","n":108674}]}},"fallback":{"sha":"39bc89ace2d907f32fe46e79a03ee2c4c33804ea3953023da2f10656d6c2aa72","n":107337},"earthFull":{"sha":"296385671fc0c53a9063af738a9fd925b4c0a6544b6b61f2a7d4e60e986ced3f","n":417040,"mode":"gz","full":"5193c3b77eb4960b61eeb2d080b81c6cffad520416a56d6f4fd01d6eab335f99","blocks":[{"sha":"2f7a450d49738bc6068a50e08e7810b851adf4abbf22349b87612d947ade1013","n":139014},{"sha":"d4652d23aa0d42ea3309649f234a4f16520c363266d4d06e35adbf89a77e911a","n":139014},{"sha":"60dcafbb3712ccb943c72d7db3991b66887b08c26860e5566248093771df64c4","n":139012}]},"mirrors":["https://rawcdn.githack.com/boniter29/zhoujiaping-2011/92cfbd5e1666efd0deae981b482c96e30155c787/"]},embedded={blocks:{},profile:''};
+const $=id=>document.getElementById(id),V='2.7.0',manifest={"packs":{"appearance":{"sha":"b7f8dd46a9a3acaab83a231db22745b177b8ad5e5a9af76d8cd54078d93cfe62","n":440070,"mode":"texture","index":[{"name":"asphalt_02_diff_2k.jpg","w":448,"h":448,"length":46960,"fmt":"image/webp"},{"name":"asphalt_02_nor_gl_2k.jpg","w":200,"h":200,"length":362,"fmt":"image/webp"},{"name":"brick_wall_02_diff_2k.jpg","w":448,"h":448,"length":42432,"fmt":"image/webp"},{"name":"brick_wall_02_nor_gl_2k.jpg","w":200,"h":200,"length":3264,"fmt":"image/webp"},{"name":"concrete_floor_02_diff_2k.jpg","w":320,"h":320,"length":22094,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_diff_2k.jpg","w":320,"h":320,"length":1510,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_nor_gl_2k.jpg","w":200,"h":200,"length":258,"fmt":"image/webp"},{"name":"floor_pavement_diff_2k.jpg","w":320,"h":320,"length":5834,"fmt":"image/webp"},{"name":"floor_pavement_nor_gl_2k.jpg","w":200,"h":200,"length":1358,"fmt":"image/webp"},{"name":"grass_ground_diff_2k.jpg","w":320,"h":320,"length":6698,"fmt":"image/webp"},{"name":"grey_plaster_diff_2k.jpg","w":320,"h":320,"length":13084,"fmt":"image/webp"},{"name":"grey_plaster_nor_gl_2k.jpg","w":200,"h":200,"length":226,"fmt":"image/webp"},{"name":"grey_roof_tiles_diff_2k.jpg","w":448,"h":448,"length":35160,"fmt":"image/webp"},{"name":"grey_roof_tiles_nor_gl_2k.jpg","w":200,"h":200,"length":4474,"fmt":"image/webp"},{"name":"pavement_02_diff_2k.jpg","w":320,"h":320,"length":20644,"fmt":"image/webp"},{"name":"pavement_02_nor_gl_2k.jpg","w":200,"h":200,"length":716,"fmt":"image/webp"},{"name":"wood_planks_grey_diff_2k.jpg","w":320,"h":320,"length":8272,"fmt":"image/webp"},{"name":"island_tree_03_leaves_diff_2k.jpg","w":512,"h":512,"length":7420,"fmt":"image/webp"},{"name":"island_tree_03_leaves_alpha_2k.jpg","w":512,"h":512,"length":7316,"fmt":"image/webp"},{"name":"shrub_03_diff_2k.jpg","w":320,"h":320,"length":8718,"fmt":"image/webp"},{"name":"shrub_03_alpha_2k.jpg","w":320,"h":320,"length":8186,"fmt":"image/webp"},{"name":"flower_gazania_diff_2k.jpg","w":320,"h":320,"length":14198,"fmt":"image/webp"},{"name":"flower_gazania_alpha_2k.jpg","w":320,"h":320,"length":13310,"fmt":"image/webp"},{"name":"grass_medium_02_diff_2k.jpg","w":320,"h":320,"length":4786,"fmt":"image/webp"},{"name":"grass_medium_02_alpha_2k.jpg","w":320,"h":320,"length":6012,"fmt":"image/webp"},{"name":"fern_02_diff_2k.jpg","w":320,"h":320,"length":4520,"fmt":"image/webp"},{"name":"fern_02_alpha_2k.jpg","w":320,"h":320,"length":13226,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_diff_2k.jpg","w":512,"h":512,"length":38090,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_alpha_2k.jpg","w":512,"h":512,"length":54142,"fmt":"image/webp"},{"name":"bark_platanus_diff_2k.jpg","w":320,"h":320,"length":16302,"fmt":"image/webp"},{"name":"industrial_sunset_puresky.sky","w":640,"h":161,"length":5296,"fmt":"image/webp"},{"name":"kloofendal_38d_partly_cloudy_puresky.sky","w":1024,"h":257,"length":19660,"fmt":"image/webp"},{"name":"kloofendal_overcast_puresky.sky","w":640,"h":161,"length":3766,"fmt":"image/webp"},{"name":"qwantani_dawn_puresky.sky","w":640,"h":161,"length":1776,"fmt":"image/webp"}],"blocks":[{"sha":"4bd9534ab5e8574a8c21672bb0e7b35fb192a61cc8afec7b7654c50639ee5802","n":146690},{"sha":"dd0db226e9ef4b10b01e587e911f3114096c2e4065f6c5531b77edbf24e892ed","n":146690},{"sha":"8c88ed30173abf582a6e90ed6d1bec0787c019382965ef78ae695d5e7bc17d4e","n":146690}]},"city":{"sha":"7052948021c4ad8271adedf435db279dbfb599bd083d0acc9c74942a1ffa67d3","n":324850,"mode":"gz","blocks":[{"sha":"aa71b4225c95af6deb356f4f072c2bdeee58d092901bf79fc7e5abae6a7a543c","n":162425},{"sha":"6dc55098efb84bb25e0c7bbdecf73376132d4cd8a2aba553bdd8a1f894c587b0","n":162425}]},"earth":{"n":30869,"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","mode":"gz","dims":100,"full":"c38688cb6de509363dc3602b8132fe7885c7b73d9bc15ddfb89c23ab52e75f3f","blocks":[{"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","n":30869}]},"library":{"sha":"153010bc7122b490b74354dcaad2baabb18c2cab3b0c522e863657a37c922cad","n":167238,"mode":"gz","blocks":[{"sha":"e2e948f12fb3dc381251097de0b1aca1c371dab05f7f3d9f0bb49539ca6613ec","n":83619},{"sha":"e4a15a8ea3eddf91eda3d864b50dfa11eb84cf3565a0095c0022fed19d97f791","n":83619}]},"scene":{"mode":"gz","sha":"960a0754fdf1884f6671e1376f5b7d8a3550d754b733fc4c441d4758e508354e","n":217349,"blocks":[{"sha":"ff5c6bd75ace202af7d8142625428bf6ab8059060e48d9b34dfca5d5a7b0437f","n":108675},{"sha":"2f50c748ce35e8359374cb23a8da35839e879238d8882d18e0fb5f2d71ff8c43","n":108674}]}},"fallback":{"sha":"39bc89ace2d907f32fe46e79a03ee2c4c33804ea3953023da2f10656d6c2aa72","n":107337},"earthFull":{"sha":"296385671fc0c53a9063af738a9fd925b4c0a6544b6b61f2a7d4e60e986ced3f","n":417040,"mode":"gz","full":"5193c3b77eb4960b61eeb2d080b81c6cffad520416a56d6f4fd01d6eab335f99","blocks":[{"sha":"2f7a450d49738bc6068a50e08e7810b851adf4abbf22349b87612d947ade1013","n":139014},{"sha":"d4652d23aa0d42ea3309649f234a4f16520c363266d4d06e35adbf89a77e911a","n":139014},{"sha":"60dcafbb3712ccb943c72d7db3991b66887b08c26860e5566248093771df64c4","n":139012}]},"mirrors":["https://cdn.jsdelivr.net/gh/boniter29/zhoujiaping-2011@92cfbd5e1666efd0deae981b482c96e30155c787/","https://raw.githubusercontent.com/boniter29/zhoujiaping-2011/92cfbd5e1666efd0deae981b482c96e30155c787/"]},embedded={blocks:{},profile:''};
 let report={phase:"download",version:V,bytes:0,network:0,cached:0,parts:0,decoded:0,retries:0,sizes:[],errors:[],store:false},db,assets={},images={},raw=[];
 const fmt=n=>(n/1048576).toFixed(2)+' MiB',sleep=t=>new Promise(ok=>setTimeout(ok,t)),show=s=>$('status').textContent=s;
 async function idb(){
@@ -156,7 +161,33 @@ const public26='https://boniter29.github.io/zhoujiaping-2011/';
 const home26=location.href.startsWith(public26);
 const self26=!!embedded;
 const source26=embedded?.profile;
-const roots25=self26||home26?[home26?'':public26,...manifest.mirrors]:[''];
+const webpage27=/^https?:$/.test(location.protocol),isPublic27=home26||self26&&!webpage27&&!source26;
+const roots25=isPublic27?[home26?'':public26,...manifest.mirrors]:[''];
+const routeOrder27=roots25.length===3?[0,1,0,2]:[0,0,0,0];
+const local27=()=>!webpage27||source26;
+function goElsewhere27(){
+ if(local27())return;
+ const id=String(location.hash).slice(1);
+ const suffix=/^\d{1,3}$/.test(id)?'#'+id:'#23';
+ const link=$('alt27');if(!link)return;
+ link.href=(self26?'./?v=270':'./offline.html?v=270')+suffix;
+ link.textContent=self26?'重试分片入口':'试试单文件入口';
+ $('retry27').hidden=false
+}
+setTimeout(()=>{if(!window.ready&&report.phase==='download')goElsewhere27()},7300);
+function downloadPanel27(){
+ if(local27()||!$('meter25'))return;
+ if(!$('export27')){
+  const row=document.createElement('p');row.id='export27';
+  row.innerHTML='<a href="./download.html?v=270" target="_blank" rel="noopener noreferrer">下载完整离线版 ↗</a><small id="store27"></small>';
+  $('meter25').after(row)
+ }
+ $('store27').textContent=!report.store?'浏览器未保存分片，建议直接下载离线文件。':
+  report.offline==='registered'&&report.persisted===report.totalSize&&report.complete?
+  '当前版本的页面与分片已缓存。浏览器可能回收缓存，独立文件可长期保存。':
+  '离线文件内置原图材质。下载页会检查并复用本机已有分片。'
+}
+
 try{new DecompressionStream('gzip')}catch{startup25.push(manifest.fallback)}
 const totalCore25=startup25.reduce((s,p)=>s+p.n,0);
 Object.assign(report,{verifier:globalThis.crypto?.subtle?'Web Crypto':'本地 SHA-256',coreSize:totalCore25,coreCount:startup25.length,coreBytes:0,coreParts:0,persisted:0,totalSize:totalCore25+hi.sum,hdBytes:0,hdParts:0,hdSize:hi.sum,hdCount:hi.parts.length,hdStatus:'waiting',hdApplied:0,hdFiles:hi.files.length,failedCache:0,skyCount:0,files:[],requests:0,broken:0,transferred:0,reused:0,originBytes:roots25.map(()=>0),startup:[],note:'',phase:'download'});
@@ -287,6 +318,9 @@ async function get25(p,dir){
   for(let j=0;j<st.length;j++)a[j]=st.charCodeAt(j);
   if(!await valid(a.buffer,p))throw Error('内置资源核验失败');
   delete embedded.blocks[p.sha];
+  if(!source26&&webpage27&&db){
+   if(await storage('put',p.sha,a.buffer)===p.sha)report.persisted+=p.n
+  }
   if(!all25.has(p.sha)){
    all25.add(p.sha);report.bytes+=p.n;report.parts++;report.bundle=(report.bundle||0)+p.n;
    if(hd){report.hdBytes+=p.n;report.hdParts++;updateMeter25()}else{report.coreBytes+=p.n;report.coreParts++;updateCore25(true)}
@@ -301,7 +335,7 @@ async function get25(p,dir){
   for(let i=0;i<4;i++){
    if(hd)await pausePoint25();
    let prefer=0;
-   let base=(prefer+i)%roots25.length;
+   let base=routeOrder27[i];
    try{
     buf=await read25(p,dir,base,i);
     if(base!==prefer)report.recoveries=(report.recoveries||0)+1;
@@ -379,6 +413,7 @@ function updateMeter25(force=false){
  badge.classList.toggle('warn25',st==='error');
  if(st!=='complete')badge.hidden=false;
  if(!$('sum25'))return;
+ downloadPanel27();
  $('sum25').textContent=st==='complete'?'已加载':pct+'%';
  $('slide25').style.width=pct+'%';
  $('read25').textContent=st==='error'?'网络或解码中断。已加载的场景可以继续漫游。':st==='complete'?'已换上完整材质和四套天空。':st==='paused'?'下载已暂停，可继续漫游。':report.hdBytes===report.hdSize?'高清分片已齐，正在逐张换入场景。':'后台加载中，可随时返回街景。';
@@ -410,10 +445,28 @@ function cpuYield25(){
  if(document.hidden)return sleep(35);
  return new Promise(ok=>{let done=false,id=setTimeout(()=>{done=true;ok()},100);requestAnimationFrame(()=>{if(!done){clearTimeout(id);setTimeout(ok,1)}})})
 }
-const parallel25=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'')?2:5;
+// Up to five active transfers, with a bounded reordering window.
+// A slow response need not starve the other connections.
+const slim27=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
+const parallel25=slim27?2:5;
+let waiting27=0,head27=0,failedPrefetch27=false;
+function fillWindow27(){
+ if(!upgrading25||holdDownload25||failedPrefetch27||report.hdStatus==='error')return;
+ let limit=Math.min(hi.parts.length,head27+parallel25*(slim27?2:3));
+ for(let j=head27;j<limit&&waiting27<parallel25;j++){
+  if(slot25.has(j))continue;
+  waiting27++;
+  requestPart25(j).then(result=>{
+   waiting27--;
+   if(result.err)failedPrefetch27=true;
+   else if(upgrading25)fillWindow27()
+  })
+ }
+}
+
 async function runHD25(){
  if(upgrading25||report.hdStatus==='complete')return;clearTimeout(resumer26);
- upgrading25=true;report.hdStatus=holdDownload25?'paused':'loading';failed25='';updateMeter25(true);
+ upgrading25=true;failedPrefetch27=false;report.hdStatus=holdDownload25?'paused':'loading';failed25='';updateMeter25(true);
  try{
   if(!report.earth)await applyEarth26();
   for(;file25<hi.files.length;file25++){
@@ -421,7 +474,7 @@ async function runHD25(){
    let slices=[];
    for(let j=lo;j<=end;j++){
     await pausePoint25();
-    for(let k=j;k<Math.min(j+parallel25,hi.parts.length);k++)requestPart25(k);
+    head27=j;fillWindow27();
     let {buf,err}=await requestPart25(j);
     if(err){slot25.delete(j);throw err}
     slices.push(buf)
@@ -457,7 +510,7 @@ async function start25(){
  if(booting25||window.ready)return;clearTimeout(resumer26);
  booting25=true;$('go').hidden=true;report.phase='download';report.note='';updateCore25(true);
  try{
-  let queue=startup25.filter(o=>!core25.has(o.sha)),failure;
+  let queue=startup25.filter(o=>!core25.has(o.sha)).sort((a,b)=>b.n-a.n),failure;
   await Promise.all(Array.from({length:5},async()=>{
    while(queue.length&&!failure){
     let o=queue.shift();
@@ -481,7 +534,7 @@ async function start25(){
   let first=report.phase==='download';report.phase=first?'interrupted':'error';
   record25(e,'启动');if(e?.network)scheduleResume26();show(/creating WebGL|WebGL context/i.test(e.message)?'三维图形不可用，请用支持 WebGL 的系统浏览器打开。':e.message);
   $('downloads').textContent=first?'联网后可继续，已核验的分片会保留。':'可以使用已校验的资源重新进入。';
-  $('go').hidden=false;$('go').textContent=first?'继续加载':'重新进入';
+  goElsewhere27();$('go').hidden=false;$('go').textContent=first?'继续加载':'重新进入';
   $('go').onclick=first?start25:()=>location.reload();
   console.warn('周家坪',e)
  }finally{booting25=false}
@@ -489,8 +542,20 @@ async function start25(){
 window.loadReport=report;
 window.addEventListener('online',attemptResume26);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&misses26<3)attemptResume26()});
-if(!self26&&'serviceWorker' in navigator&&window.isSecureContext){
- navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{report.offline='installing';navigator.serviceWorker.ready.then(()=>{report.offline='registered'})}).catch(()=>{report.offline='unavailable'})
+async function shellReady27(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext||!/^https?:$/.test(location.protocol))return 'unavailable';
+ let reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+ let active=await navigator.serviceWorker.ready;
+ return new Promise(ok=>{
+  let pair=new MessageChannel(),timeout=setTimeout(()=>ok('unconfirmed'),24000);
+  pair.port1.onmessage=e=>{clearTimeout(timeout);ok(e.data?'registered':'unconfirmed');pair.port1.close()};
+  active.active.postMessage({type:'remember270'},[pair.port2])
+ })
+}
+
+if(!source26&&webpage27){
+ report.offline='installing';
+ shellReady27().then(s=>{report.offline=s}).catch(()=>{report.offline='unavailable'})
 }
 let bundled26=0;const allBundled26=1287713;
 function install26(key,len){
