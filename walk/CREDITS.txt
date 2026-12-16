@@ -1,0 +1,5 @@
+周家坪 · 2.8.0
+场景、地理和材质来源见 ../NOTICE.txt 与 ../LICENSE.txt
+2K 紧凑纹理使用 Basis Universal 2.50。https://github.com/BinomialLLC/basis_universal/tree/v2_50
+编解码许可与声明见 codec/ 下的 LICENSE、NOTICE 和 LICENSES。
+WebAssembly 与 JavaScript 转码器原件未修改。另附独立任务调度程序。

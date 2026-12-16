@@ -1,0 +1,872 @@
+<!doctype html><html lang="zh-CN"><head><meta name="referrer" content="no-referrer"><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#112d25"><meta name="description" content="陕西汉中南郑县城关镇，约 2011 年的周家坪三维漫游。历史环境推演，含跨年资料与待核细节。"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png"><link rel="manifest" href="./app.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>周家坪 · 约 2011 年｜南郑县城关镇</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#102822;color:#fffcf0;font:16px/1.55 'PingFang SC','Microsoft YaHei',sans-serif;user-select:none;touch-action:auto;overflow:hidden}canvas{display:block;touch-action:none}#lift button{touch-action:none}button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button{border:0;padding:0;background:none}button:focus-visible,a:focus-visible{outline:3px solid #efbe70}#game,#scene,#load{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}#load{background:radial-gradient(ellipse at 80% 10%,#304f44,transparent 80%),#122e27;display:grid;place-items:center;z-index:100}#load section{width:min(460px,84vw)}h1,h2,p{margin:0}h1{font:600 52px/1.65 'Songti SC',STSong,serif;letter-spacing:.16em}small,.small{font-size:14px;color:#cecec1}#load small{letter-spacing:.14em}#load p{color:#e4eadf;font-size:14px}#bar{height:4px;background:#f5eed523;margin:32px 0 14px}#fill{width:0;height:100%;background:#ebbd70;transition:width .15s}#go{margin-top:22px;color:#142e25;background:#f4c986;padding:11px 24px;border-radius:6px}
+#hud{position:absolute;inset:0;pointer-events:none;--gap:max(18px,env(safe-area-inset-left));--top:max(18px,env(safe-area-inset-top));--bottom:max(18px,env(safe-area-inset-bottom))}#hud button,#hud a,.touch,#drawer{pointer-events:auto}#spot,#modes,#foot,#compass,#jump,#tip,#info{position:absolute;background:#10261fde;box-shadow:0 2px 12px #08140f25;border:1px solid #ffffff26;border-radius:10px;backdrop-filter:blur(10px)}#spot{left:var(--gap);top:var(--top);padding:12px 17px;text-align:left;min-width:190px}#place{display:block;font-weight:600;font-size:19px;letter-spacing:.045em}#spot .small{display:flex;align-items:center;gap:10px;color:#e8c890;font-size:13px}#spot .small:before{content:'';width:15px;height:2px;background:currentColor}#modes{top:var(--top);right:var(--gap);display:flex;padding:4px}#modes button,#foot button{padding:9px 15px;font-size:14px;border-radius:6px;font-weight:500}.on{color:#192e26;background:#f0cf99}#foot{right:var(--gap);bottom:var(--bottom);padding:3px;display:flex}#compass{bottom:var(--bottom);left:var(--gap);display:flex;gap:12px;font-size:14px;padding:10px 16px;align-items:center}#pin{display:block;width:16px;height:24px;background:linear-gradient(#f5cf8f 50%,#fff9 50%);clip-path:polygon(50% 0,98% 83%,50% 66%,2% 83%)}#tip{bottom:86px;left:50%;transform:translateX(-50%);padding:10px 17px;max-width:86%;font-size:14px;width:max-content}
+#drawer{background:#fbf9f2;color:#27382b;width:min(410px,94vw);height:100%;position:absolute;right:0;top:0;padding:max(22px,env(safe-area-inset-top)) 22px 60px;overflow:auto;touch-action:pan-y;user-select:text;z-index:10;box-shadow:-6px 0 35px #0002}#drawer h2{font-size:22px;margin-bottom:16px}#drawer h3{font-size:16px;color:#875926;margin:21px 0 4px}#drawer p{margin:8px 0}#drawer header{position:sticky;top:-22px;background:#fbf9f2;display:flex;justify-content:space-between;padding-top:10px;align-items:baseline}#close{font-size:28px;width:44px}#drawer .row{border-top:1px solid #d5d6c9;display:block;padding:11px 0;width:100%;text-align:left}#drawer .row:hover{color:#a95818}#drawer small{display:block;color:#627167;line-height:1.6}#drawer details{margin-top:16px}summary{cursor:pointer}#drawer a{color:#416d62}#drawer .choice{padding:8px 12px;background:#234a40;color:white;border-radius:6px;margin:5px 5px 4px 0}
+#stick{position:absolute;bottom:calc(var(--bottom) + 26px);left:calc(var(--gap) + 12px);width:120px;height:120px;display:none;border-radius:50%;background:#0e211d42;border:2px solid #fff9;touch-action:none}#stick b{display:block;width:48px;height:48px;margin:34px;background:#fffae6bd;border-radius:50%;box-shadow:0 2px 10px #0003}#lift{position:absolute;right:calc(var(--gap) + 5px);bottom:calc(var(--bottom) + 62px);display:grid;gap:10px}#lift button{background:#182f28c9;border:1px solid #fffa;border-radius:50%;width:50px;height:50px;touch-action:none}#target{position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:#fffb;box-shadow:0 0 4px #0006;border-radius:50%}#credit{position:absolute;bottom:0;right:0;font-size:11px;background:#12201c91;padding:0 6px;color:white}#hud.min>*:not(#foot):not(#stick):not(#lift):not(#credit),#hud.min #foot button:not(#hide){display:none}
+@media(pointer:coarse),(max-width:760px){#stick{display:block}#compass{display:none}#hud{--gap:max(10px,env(safe-area-inset-left));--top:max(11px,env(safe-area-inset-top))}#modes button{padding:9px 10px}#spot{min-width:0;padding:8px 12px;max-width:52vw}#place{font-size:16px;line-height:1.4}#spot .small{font-size:12px;gap:5px}#foot button{padding:10px 11px}#tip{top:100px;bottom:auto}#credit{font-size:10px}#drawer{padding-left:20px;padding-right:20px}}
+@media(max-width:520px){#modes button{padding:8px;font-size:13px}#modes{flex-wrap:wrap}#modes button span{display:none}#foot button{padding:10px}#spot .small:before{display:none}}
+[hidden]{display:none!important}
+.cat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cat button{font:inherit;font-size:14px;background:#e7e7da;border-radius:7px;padding:7px 9px;color:#3b5147}.cat .sel{background:#20483d;color:#fff9e7}.row{min-height:62px}#place{line-height:1.32}.cat button:focus-visible{outline:2px solid #a15a28}
+#journey{position:absolute;left:50%;top:var(--top);transform:translateX(-50%);width:min(420px,95%);background:#10261ff2;border:1px solid #ffffff25;display:flex;align-items:center;gap:5px;padding:10px 12px 12px;border-radius:10px;overflow:hidden;color:#fff7e6;box-shadow:0 2px 16px #0003}
+#journey>div{margin-right:auto;max-width:60%}#jName{font-size:14px;font-weight:600;display:block;line-height:1.4}#remain{font-size:12px;color:#eac993}
+#journey button{font-size:14px;padding:7px;min-height:38px;min-width:42px;background:#ffffff18;border-radius:6px;flex:none}
+#percent{position:absolute;bottom:0;height:3px;left:0;background:#efc585}
+#drawer .tourPick small{color:#667a6e}#drawer .tourPick{padding-right:30px;position:relative}#drawer .tourPick::after{content:"›";position:absolute;top:50%;transform:translateY(-50%);right:3px;font-size:27px;color:#8f6c40}#drawer header{z-index:1}
+@media(max-width:1179px){#journey{top:calc(var(--top) + 86px)}}
+@media(max-width:760px){#journey{top:calc(var(--top) + 80px)}#journey button{font-size:13px;min-width:36px}#jName{font-size:13px}#hud:not(.min) #foot button{padding:10px 8px}}
+@media(max-width:520px){#hud:not(.min) #foot button{padding:9px 8px;font-size:13px}#foot{bottom:calc(var(--bottom) + 4px)}#hud:not(.min) #stick{bottom:calc(var(--bottom) + 58px)}#modes button{min-width:39px}#spot .small{font-size:11px}#place{font-size:15px}}
+@media(max-height:470px) and (min-width:660px){#journey{top:calc(var(--top) + 62px);padding:4px 7px 6px;width:326px}#journey button{padding:4px;min-height:31px}#jName{font-size:12px}#hud #spot{padding:7px 9px;max-width:40vw}#hud #spot .small{display:none}}
+#load{--cover:url('data:image/webp;base64,UklGRoYCAABXRUJQVlA4IHoCAABwDgCdASpQADAAPslQoEsnpKMhsRIO2PAZCWMAwnfufhdrP7waLFRYfdqUXt5g+/yTuOK7hm4jl4gvtpOF07NO2Wjcu0fDGRGgnDvOLDQ1Lnb+4K/8dojhqQqFZruhycBD5TSieX82AEnx6qXiuw0Gvim6//BSg3PfhCXIAP7xE8s3ZIOQytzsyuQXLpgLHWkm+xY/4wzfOypsPEvq/ZXdc1jufT+OETYjfV9FR43AWV7CZcKUzqey18llEMjwWPDXGIS+nWZNUsCVhtMvbgSZcJyLVGMHSzFQrNWgi61YSx+NfNUs7jZVbLil2vZUEzguX7vwr7cGLhtUPPJW3u2iB0Vz6oFVZOOUOK45bq/y2BtOWi5rqgpNrc/xtypfAD9nfYse5dAo6A0p06wgMdgD5DBh6C7dSoERSazG2uaHpwweZxoxqpgJo9w/P5tCqk1NdfaaQX3sxZxUW7eqCoEBYXM0QuDtF5mBFWgKzqTT/2MnMcxELt0L87lRYksmlWm4kvuG9KRhft0Wg22M8G/H5/umubdjiQWAOh3VUnv2Oj2TgUwy8MA6ThxcKXy+TxRbL+aAWlRf5xjVUWsCH4m06PT1YcMUbmzTMXeBgubqJgtA8Xc8Wmhz3UemArBEWFiYVb3MJh9sn122HYgmNbEo3yKNugCVJ5UbkiiRU4JUj3FWEwJ2c3uNy2jNWFCaCc2gA/F9cyJxpYO99kZe6offyaBQllXgyvIBmd3Wr7xxNAXfCgIA74hZDm45AVh6nXXwy9br2sNFfKq+NQ/zl8XZ7MUEbvwQnujy/5DVD/Am7SaMdEuP5UIMO3yiLqpie9Ud0HdNiI3bsAAA');background:#10221e;isolation:isolate;overflow:auto;padding:22px 0}
+#load::before{content:'';position:absolute;inset:0;background:linear-gradient(97deg,#0b201dfc 6%,#0d211ece 37%,#0b251f1c 90%),linear-gradient(180deg,#0c201b00 45%,#0c201b6e),var(--cover) center/cover;z-index:-1}
+#load section{width:min(508px,84vw);margin-right:min(41vw,600px);text-shadow:0 2px 12px #07171461}#load h1{letter-spacing:.07em;font-size:clamp(52px,6vw,90px);line-height:1.3;margin:20px 0 11px -3px;font-weight:650}
+#load small{line-height:2;color:#f1d59e;letter-spacing:.18em;font-size:13px}#load #bar{height:5px;margin-top:45px}#status{font-size:15px!important;font-variant-numeric:tabular-nums}#load #ledger,#load #downloads{color:#c7d9d1;font-size:13px;margin-top:5px}#load #downloads{opacity:.86;font-size:12px}#load #ledger{margin-top:16px}
+@media(max-width:900px){#load{align-items:end}#load::before{background:linear-gradient(0deg,#0c221fff 2%,#0c221fe8 33%,#0b211b42 93%),var(--cover) 62% center/cover}#load section{margin:0 auto min(7vh,80px)}#load #bar{margin:24px 0 12px}}
+@media(max-height:500px){#load #bar{margin:12px 0}#load h1{font-size:38px;line-height:1.1;margin:10px 0}#load section{margin:auto}#load{align-items:center}}
+#fill{transition:none}
+#drawer .lightPick{display:block;text-align:left;padding:10px 15px;background:#e8ebde;width:100%;margin:5px 0 9px;border-radius:10px}#drawer .lightPick small{display:block;color:#567061;font-size:13px}
+@media(max-width:410px){#hud:not(.min) #foot{gap:3px}#hud:not(.min) #foot button{font-size:13px;padding:10px 7px}}@media(max-width:350px){#hud:not(.min) #foot button{padding:9px 5px;font-size:12px}} 
+#detail25{position:absolute;right:var(--gap);top:calc(var(--top) + 55px);border-radius:8px;overflow:hidden;color:#fffbef;background:#112e25d9;border:1px solid #fff3;min-width:95px;padding:8px 13px;font:500 13px/1.3 'PingFang SC','Microsoft YaHei',sans-serif;box-shadow:0 2px 11px #031b1220;text-align:left;font-variant-numeric:tabular-nums}
+#detail25::before{content:'';display:inline-block;height:6px;width:6px;border-radius:50%;background:#edcd94;vertical-align:2px;margin-right:7px}
+#detail25::after{content:'';position:absolute;bottom:0;left:0;background:#edcd94;width:var(--progress25,0%);height:2px}
+#detail25.warn25::before{background:#ff9a5b}
+#detail25 span{pointer-events:none}
+#drawer .slice25{padding:17px;background:#ecefe3;border-radius:12px}
+.key25{display:flex;justify-content:space-between;font-weight:600}
+#drawer .slice25 p,#choice25{font-size:15px}
+#drawer #pause25{margin-top:13px}
+.bar25{height:4px;border-radius:3px;background:#d3d9ca;margin:12px 0 13px;overflow:hidden}
+#slide25{display:block;height:100%;background:#296252}
+#opts25{display:flex;gap:5px;margin:9px 0}
+#opts25 button{color:#29493f;background:#e7e8df;padding:10px;flex:1;border-radius:8px}
+#opts25 button[aria-pressed=true]{background:#214e40;color:#fff8e3}
+#load small,#load p,#detail25,#drawer{font-variant-numeric:tabular-nums}
+#err25:not(:empty){margin-top:10px;color:#904c22;overflow-wrap:anywhere}
+#load #bar{border-radius:5px;overflow:hidden}
+#load #downloads{opacity:1}
+#load #go{min-height:44px}
+@media(max-width:760px),(pointer:coarse){
+ #detail25{font-size:12px;min-width:83px;top:calc(var(--top) + 53px);padding:8px 11px}
+ #hud #tip{top:calc(var(--top) + 110px);max-width:92%;padding:9px 12px;text-align:center}
+ #journey:not([hidden])~#detail25{visibility:hidden}
+ #hud #spot{max-width:min(51vw,calc(100% - 166px))}
+ #place{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ #hud #spot{max-width:51vw;padding:8px}
+ #modes button{padding:8px 6px}
+ #spot .small{letter-spacing:-.25px}
+ #hud #modes button{min-width:35px}
+}
+@media(max-height:470px){#hud #tip{top:auto;bottom:calc(var(--bottom) + 65px);font-size:12px;max-width:53%}#load #ledger,#load #downloads{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+
+
+#retry27{margin:15px 0 0;display:flex;gap:18px 22px;flex-wrap:wrap;font-size:13px}#retry27[hidden]{display:none}
+#retry27 a{color:#f4dfb4;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px}
+#export27 a{color:#204f3b;text-decoration:underline;text-underline-offset:3px;font-size:15px;line-height:2.4}
+#store27{display:block;line-height:1.6;font-size:13px;color:#576b5d}
+@media(max-height:510px){#load{overflow-y:auto}#load section{padding-block:12px}#load #retry27{margin:0}}
+</style></head><body>
+<div id="game"><canvas id="scene" tabindex="0"></canvas>
+<div id="hud" hidden>
+<button id="spot"><span class="small">约 2011 年 · 周家坪</span><span id="place">南郑中学</span></button>
+<div id="modes"><button id="fp" class="on">第一<span>人称</span></button><button id="tp">第三<span>人称</span></button><button id="fly">飞行</button></div>
+<div id="compass"><i id="pin"></i><span id="bearing"></span></div>
+<div id="stick" class="touch"><b></b></div><div id="lift" hidden><button id="up">升</button><button id="down">降</button></div>
+<i id="target"></i><div id="tip" hidden></div>
+<div id="journey" hidden><div><strong id="jName"></strong><span id="remain"></span></div><button id="toggleGo">暂停</button><button id="pace">1×</button><button id="finish">退出</button><i id="percent"></i></div>
+<div id="foot"><button id="loc">去往</button><button id="guide">带路</button><button id="src">考证</button><button id="weather">光影</button><button id="help">操作</button><button id="hide">隐藏</button></div>
+<button hidden id="detail25" aria-label="画面与高清资源下载进度"><span>高清</span></button><div id="credit">© OpenStreetMap 贡献者 · GBA / Zhu 等 · Poly Haven</div></div>
+<aside id="drawer" hidden><header><h2></h2><button id="close" aria-label="关闭">×</button></header><article></article></aside></div>
+<div id="load"><section><small>陕西汉中　／　南郑县城关镇</small><h1>周家坪</h1><p>约 2011 年 · 街巷复原　·　分级纹理　v2.8.0</p><div id="bar"><div id="fill"></div></div><p id="status" role="status">正在读取资源清单</p><p id="ledger"></p><p id="downloads"></p><button hidden id="go">从已校验的分片继续</button><div hidden id="retry27"><a id="alt27" href="../offline.html?v=270">试试单文件入口</a><a href="../download.html?v=270">保存完整离线版</a></div></section></div>
+<script>
+const $=id=>document.getElementById(id),V='2.8.0',manifest={"packs":{"appearance":{"sha":"b7f8dd46a9a3acaab83a231db22745b177b8ad5e5a9af76d8cd54078d93cfe62","n":440070,"mode":"texture","index":[{"name":"asphalt_02_diff_2k.jpg","w":448,"h":448,"length":46960,"fmt":"image/webp"},{"name":"asphalt_02_nor_gl_2k.jpg","w":200,"h":200,"length":362,"fmt":"image/webp"},{"name":"brick_wall_02_diff_2k.jpg","w":448,"h":448,"length":42432,"fmt":"image/webp"},{"name":"brick_wall_02_nor_gl_2k.jpg","w":200,"h":200,"length":3264,"fmt":"image/webp"},{"name":"concrete_floor_02_diff_2k.jpg","w":320,"h":320,"length":22094,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_diff_2k.jpg","w":320,"h":320,"length":1510,"fmt":"image/webp"},{"name":"concrete_floor_worn_001_nor_gl_2k.jpg","w":200,"h":200,"length":258,"fmt":"image/webp"},{"name":"floor_pavement_diff_2k.jpg","w":320,"h":320,"length":5834,"fmt":"image/webp"},{"name":"floor_pavement_nor_gl_2k.jpg","w":200,"h":200,"length":1358,"fmt":"image/webp"},{"name":"grass_ground_diff_2k.jpg","w":320,"h":320,"length":6698,"fmt":"image/webp"},{"name":"grey_plaster_diff_2k.jpg","w":320,"h":320,"length":13084,"fmt":"image/webp"},{"name":"grey_plaster_nor_gl_2k.jpg","w":200,"h":200,"length":226,"fmt":"image/webp"},{"name":"grey_roof_tiles_diff_2k.jpg","w":448,"h":448,"length":35160,"fmt":"image/webp"},{"name":"grey_roof_tiles_nor_gl_2k.jpg","w":200,"h":200,"length":4474,"fmt":"image/webp"},{"name":"pavement_02_diff_2k.jpg","w":320,"h":320,"length":20644,"fmt":"image/webp"},{"name":"pavement_02_nor_gl_2k.jpg","w":200,"h":200,"length":716,"fmt":"image/webp"},{"name":"wood_planks_grey_diff_2k.jpg","w":320,"h":320,"length":8272,"fmt":"image/webp"},{"name":"island_tree_03_leaves_diff_2k.jpg","w":512,"h":512,"length":7420,"fmt":"image/webp"},{"name":"island_tree_03_leaves_alpha_2k.jpg","w":512,"h":512,"length":7316,"fmt":"image/webp"},{"name":"shrub_03_diff_2k.jpg","w":320,"h":320,"length":8718,"fmt":"image/webp"},{"name":"shrub_03_alpha_2k.jpg","w":320,"h":320,"length":8186,"fmt":"image/webp"},{"name":"flower_gazania_diff_2k.jpg","w":320,"h":320,"length":14198,"fmt":"image/webp"},{"name":"flower_gazania_alpha_2k.jpg","w":320,"h":320,"length":13310,"fmt":"image/webp"},{"name":"grass_medium_02_diff_2k.jpg","w":320,"h":320,"length":4786,"fmt":"image/webp"},{"name":"grass_medium_02_alpha_2k.jpg","w":320,"h":320,"length":6012,"fmt":"image/webp"},{"name":"fern_02_diff_2k.jpg","w":320,"h":320,"length":4520,"fmt":"image/webp"},{"name":"fern_02_alpha_2k.jpg","w":320,"h":320,"length":13226,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_diff_2k.jpg","w":512,"h":512,"length":38090,"fmt":"image/webp"},{"name":"jacaranda_tree_leaves_alpha_2k.jpg","w":512,"h":512,"length":54142,"fmt":"image/webp"},{"name":"bark_platanus_diff_2k.jpg","w":320,"h":320,"length":16302,"fmt":"image/webp"},{"name":"industrial_sunset_puresky.sky","w":640,"h":161,"length":5296,"fmt":"image/webp"},{"name":"kloofendal_38d_partly_cloudy_puresky.sky","w":1024,"h":257,"length":19660,"fmt":"image/webp"},{"name":"kloofendal_overcast_puresky.sky","w":640,"h":161,"length":3766,"fmt":"image/webp"},{"name":"qwantani_dawn_puresky.sky","w":640,"h":161,"length":1776,"fmt":"image/webp"}],"blocks":[{"sha":"4bd9534ab5e8574a8c21672bb0e7b35fb192a61cc8afec7b7654c50639ee5802","n":146690},{"sha":"dd0db226e9ef4b10b01e587e911f3114096c2e4065f6c5531b77edbf24e892ed","n":146690},{"sha":"8c88ed30173abf582a6e90ed6d1bec0787c019382965ef78ae695d5e7bc17d4e","n":146690}]},"city":{"sha":"7052948021c4ad8271adedf435db279dbfb599bd083d0acc9c74942a1ffa67d3","n":324850,"mode":"gz","blocks":[{"sha":"aa71b4225c95af6deb356f4f072c2bdeee58d092901bf79fc7e5abae6a7a543c","n":162425},{"sha":"6dc55098efb84bb25e0c7bbdecf73376132d4cd8a2aba553bdd8a1f894c587b0","n":162425}]},"earth":{"n":30869,"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","mode":"gz","dims":100,"full":"c38688cb6de509363dc3602b8132fe7885c7b73d9bc15ddfb89c23ab52e75f3f","blocks":[{"sha":"fa9ec1f486a2e2649dd80ee024fc54e092418c73e5945428d93cf4b9c14edfa2","n":30869}]},"library":{"sha":"153010bc7122b490b74354dcaad2baabb18c2cab3b0c522e863657a37c922cad","n":167238,"mode":"gz","blocks":[{"sha":"e2e948f12fb3dc381251097de0b1aca1c371dab05f7f3d9f0bb49539ca6613ec","n":83619},{"sha":"e4a15a8ea3eddf91eda3d864b50dfa11eb84cf3565a0095c0022fed19d97f791","n":83619}]},"scene":{"mode":"gz","sha":"e2eaddc60fed2ab0b07d4456f213499ce5118eca16f9a914d4b8d6938671fc50","n":218163,"blocks":[{"sha":"308a81220246b469ad8ce7794aa958aa4a78501dca350678d34450e5d85c5e47","n":109082},{"sha":"4f48bddc686d5b79673b6aedf20cd68e2138d590953c126a64bd129f2a1f72a9","n":109081}]}},"fallback":{"sha":"39bc89ace2d907f32fe46e79a03ee2c4c33804ea3953023da2f10656d6c2aa72","n":107337},"earthFull":{"sha":"296385671fc0c53a9063af738a9fd925b4c0a6544b6b61f2a7d4e60e986ced3f","n":417040,"mode":"gz","full":"5193c3b77eb4960b61eeb2d080b81c6cffad520416a56d6f4fd01d6eab335f99","blocks":[{"sha":"2f7a450d49738bc6068a50e08e7810b851adf4abbf22349b87612d947ade1013","n":139014},{"sha":"d4652d23aa0d42ea3309649f234a4f16520c363266d4d06e35adbf89a77e911a","n":139014},{"sha":"60dcafbb3712ccb943c72d7db3991b66887b08c26860e5566248093771df64c4","n":139012}]},"mirrors":["https://cdn.jsdelivr.net/gh/boniter29/zhoujiaping-2011@92cfbd5e1666efd0deae981b482c96e30155c787/","https://raw.githubusercontent.com/boniter29/zhoujiaping-2011/92cfbd5e1666efd0deae981b482c96e30155c787/"]},embedded=null;
+let report={phase:"download",version:V,bytes:0,network:0,cached:0,parts:0,decoded:0,retries:0,sizes:[],errors:[],store:false},db,assets={},images={},raw=[];
+const fmt=n=>(n/1048576).toFixed(2)+' MiB',sleep=t=>new Promise(ok=>setTimeout(ok,t)),show=s=>$('status').textContent=s;
+async function idb(){
+ if(embedded?.profile)return;
+ try{db=await new Promise((ok,err)=>{let r=indexedDB.open('zjp-parts-1',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>ok(r.result);r.onerror=err;setTimeout(err,3000)});report.store=true}catch{}
+}
+function storage(action,k,v){if(!db)return Promise.resolve(null);return new Promise(ok=>{try{let t=db.transaction('data',action==='get'?'readonly':'readwrite'),o=t.objectStore('data'),r=action==='get'?o.get(k):o.put(v,k);t.oncomplete=()=>ok(r.result);t.onabort=t.onerror=()=>{report.store=false;ok(null)}}catch{report.store=false;ok(null)}})}
+// SHA-256 fallback for file viewers and an explicitly started local HTTP link.
+// This detects incomplete data. It does not authenticate a cleartext HTTP endpoint.
+function localDigest(source){
+ const a=new Uint8Array(source),len=a.byteLength;
+ const bytes=new Uint8Array((Math.ceil((len+9)/64))*64);bytes.set(a);bytes[len]=128;
+ const view=new DataView(bytes.buffer);
+ view.setUint32(bytes.length-4,(len<<3)>>>0);view.setUint32(bytes.length-8,Math.floor(len/536870912));
+ const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+ let H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+ const w=new Uint32Array(64),r=(x,k)=>((x>>>k)|(x<<(32-k)));
+ for(let i=0;i<bytes.length;i+=64){
+  for(let n=0;n<16;n++)w[n]=view.getUint32(i+4*n);
+  for(let n=16;n<64;n++){
+   const u=w[n-15],v=w[n-2];
+   w[n]=w[n-16]+(r(u,7)^r(u,18)^(u>>>3))+w[n-7]+(r(v,17)^r(v,19)^(v>>>10))
+  }
+  let p=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(let j=0;j<64;j++){
+   let m=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0;
+   let k=((r(p,2)^r(p,13)^r(p,22))+((p&b)^(b&c)^(p&c)))|0;
+   h=g;g=f;f=e;e=(d+m)|0;d=c;c=b;b=p;p=(m+k)|0
+  }
+  H[0]+=p;H[1]+=b;H[2]+=c;H[3]+=d;H[4]+=e;H[5]+=f;H[6]+=g;H[7]+=h
+ }
+ return Array.from(H,v=>v.toString(16).padStart(8,'0')).join('')
+}
+async function digest(buf){
+ if(!globalThis.crypto?.subtle)return localDigest(buf);
+ let v=await crypto.subtle.digest('SHA-256',buf);
+ return Array.from(new Uint8Array(v),b=>b.toString(16).padStart(2,'0')).join('')
+}
+
+async function valid(buf,p){
+ if(!buf||buf.byteLength!==p.n)return false;
+ return await digest(buf)===p.sha
+}
+
+// Release assets are addressed by their complete SHA-256. Blocks can be
+// provided by a second route, but a broken response can never become executable.
+let hi={parts:[],files:[],sum:0};const packs=manifest.packs,all25=new Set(),partial25=new Map();
+const inflight25=new Map(),core25=new Map(),slot25=new Map();
+let holdDownload25=false,failed25='',upgrading25=false,booting25=false,displayTime25=0;
+let wake25=[],file25=0;
+let resumer26=0,misses26=0,progress26=0;
+function attemptResume26(){
+ if(source26||holdDownload25||document.hidden||navigator.onLine===false)return;
+ if(report.phase==='interrupted')start25();else if(report.hdStatus==='error')runHD25()
+}
+function scheduleResume26(){
+ if(source26)return;
+ if(progress26!==report.bytes){misses26=0;progress26=report.bytes}
+ clearTimeout(resumer26);
+ if(misses26<3){
+  resumer26=setTimeout(()=>{
+   if(document.hidden||navigator.onLine===false){scheduleResume26();return}
+   misses26++;attemptResume26()
+  },[5700,18000,52000][misses26])
+ }
+}
+
+const startup25=Object.values(packs).flatMap(p=>p.blocks),plain25=new TextDecoder();
+const public26='https://boniter29.github.io/zhoujiaping-2011/';
+const home26=location.href.startsWith(public26);
+const self26=!!embedded;
+const source26=embedded?.profile;
+const webpage27=/^https?:$/.test(location.protocol),isPublic27=home26||self26&&!webpage27&&!source26;
+const localBlocks28=new Set(packs.scene.blocks.map(b=>b.sha));
+const roots25=home26?['../',...manifest.mirrors]:['../'];
+const routeOrder27=roots25.length===3?[0,1,0,2]:[0,0,0,0];
+const local27=()=>!webpage27||source26;
+function goElsewhere27(){
+ if(local27())return;
+ const id=String(location.hash).slice(1);
+ const suffix=/^\d{1,3}$/.test(id)?'#'+id:'#23';
+ const link=$('alt27');if(!link)return;
+ link.href=(self26?'../?v=270':'../offline.html?v=270')+suffix;
+ link.textContent=self26?'重试分片入口':'试试单文件入口';
+ $('retry27').hidden=false
+}
+setTimeout(()=>{if(!window.ready&&report.phase==='download')goElsewhere27()},7300);
+function downloadPanel27(){
+ if(local27()||!$('meter25'))return;
+ if(!$('export27')){
+  const row=document.createElement('p');row.id='export27';
+  row.innerHTML='<a href="./download.html?v=280" target="_blank" rel="noopener noreferrer">保存紧凑离线版 ↗</a>　<a href="../download.html?v=270" target="_blank" rel="noopener noreferrer">保存原图版 ↗</a><small id="store27"></small><a href="../go/" target="_blank" rel="noopener noreferrer">浏览 182 处起点 ↗</a>';
+  $('meter25').after(row)
+ }
+ $('store27').textContent=!report.store?'浏览器未保存分片，建议直接下载离线文件。':
+  report.offline==='registered'&&report.persisted===report.totalSize&&report.complete?
+  '当前版本的页面与分片已缓存。浏览器可能回收缓存，独立文件可长期保存。':
+  '紧凑版与原图版都能独立保存。下载页会复用对应版本已校验分片。'
+}
+
+try{new DecompressionStream('gzip')}catch{startup25.push(manifest.fallback)}
+const totalCore25=startup25.reduce((s,p)=>s+p.n,0);
+Object.assign(report,{verifier:globalThis.crypto?.subtle?'Web Crypto':'本地 SHA-256',coreSize:totalCore25,coreCount:startup25.length,coreBytes:0,coreParts:0,persisted:0,totalSize:totalCore25+hi.sum,hdBytes:0,hdParts:0,hdSize:hi.sum,hdCount:hi.parts.length,hdStatus:'waiting',hdApplied:0,hdFiles:hi.files.length,failedCache:0,skyCount:0,files:[],requests:0,broken:0,transferred:0,reused:0,originBytes:roots25.map(()=>0),startup:[],note:'',phase:'download'});
+
+// Previously cached sources, explicit selection and real GPU support
+// determine the profile. There is no need to fetch both material libraries.
+const opts26=new URLSearchParams(location.search);
+function chooseProfile26(mode){
+ let u=new URL(location.href);u.searchParams.set('tex',mode);u.searchParams.delete('detail');
+ u.hash=String(window.walkTest.get().current);location.replace(u.href);
+}
+
+// Extra texture option. Geometry, material slots, collision and sky pixels are shared.
+const compact28={"compact":true,"gpu":true,"files":[["basis.worker",0,466626,"45b4cfb4f081965ea46a31d6f935ac7c1a599461e2840cc52c84c2c13ea6427b",["codec",null,0,0,"64362b2f003e966d7dafe75e34c5d34d937839b8fbc0960bed340585cd4f9fbe"]],["asphalt_02_diff",466626,909115,"b7e88dc662887f0e1ccfc8b2c0be606c6ca47bfa8b98b3e946678084ed77573a",["color","asphalt_02",2048,0,null]],["brick_wall_02_diff",1375741,989311,"2977744cde4a0345e024db26ee05b277a922a1f2f85e335f9f1a7c9057df4069",["color","brick_wall_02",2048,0,null]],["grey_plaster_diff",2365052,926679,"7ed5a950ba6634700b77bed23870f4e48038b424362f9e446729642c1748bf37",["color","grey_plaster",2048,0,null]],["concrete_floor_02_diff",3291731,927531,"d6e87bd40d5c403846dc7410b5bb773bb961349f14096aec82eac366356ac687",["color","concrete_floor_02",2048,0,null]],["kloofendal_38d_partly_cloudy_puresky.sky",4219262,2145842,"b25c0b33d507a82c7331591d71a2329c050d86cb76834a09bee2f5d374ac4bb5",["sky",null,4096,1025,"3f2f1442c159eec564dd55d8b647455ea28bd0efc25f556408a7831549d16a68"]],["grey_roof_tiles_diff",6365104,948070,"79ce235c30fee61ee7a8f23ca2d36ad0f28ef815f4d12140c4eec3f5f1c9c9a7",["color","grey_roof_tiles",2048,0,null]],["floor_pavement_diff",7313174,790643,"00374e8d377c93a6af0269cf5e52662b7edc8343226b3f1f70a07864a2ffa857",["color","floor_pavement",2048,0,null]],["wood_planks_grey_diff",8103817,859986,"d10802807cfcb967c6758e579725856260be49417661a9204e2ad9fd38cab546",["color","wood_planks_grey",2048,0,null]],["pavement_02_diff",8963803,959585,"702a680e79cd3d35097a864a777c792cff9ee65c04b2bed316779aa56187704e",["color","pavement_02",2048,0,null]],["concrete_floor_worn_001_diff",9923388,649467,"22e5f5566abf4677ab74ef5b078e91357190c23821708dc4d1143bb821d5b8e2",["color","concrete_floor_worn_001",2048,0,null]],["bark_platanus_diff",10572855,904591,"0700e8b1a5d2470a9cca04edc703588d50dcb5e5ff665d23cb55eb6e11712ab0",["color","bark_platanus",2048,0,null]],["asphalt_02_nor_gl",11477446,1659556,"640ec1e66a3ea57b84cab5d849de7e16a13e9b481f05950aece4f054481d7310",["normal","asphalt_02",2048,0,null]],["brick_wall_02_nor_gl",13137002,1618611,"b77b2030225a092f1ee06ea9bbe3ed331dac62c1b3a6dfefb1443dc2948c33b2",["normal","brick_wall_02",2048,0,null]],["concrete_floor_worn_001_nor_gl",14755613,1384573,"ed5e18efe7edf0871ca27950013a2d7f435928c24cc8c6b00bae1ffdacc990f5",["normal","concrete_floor_worn_001",2048,0,null]],["floor_pavement_nor_gl",16140186,1371995,"92a58abfe5133685cc4a97a26842ed754cc0d5f025d7bfed366c238614941dc4",["normal","floor_pavement",2048,0,null]],["grass_ground_diff",17512181,875939,"d9fcceab315f621cbe6f6e769a8aaa17182c7fb548101996157f39d8c46bcdc9",["color","grass_ground",2048,0,null]],["grey_plaster_nor_gl",18388120,1214579,"d45242712e8dc66cdfe3c7f57082658239a8d42d70bbf5f9203a6909d37bd4e9",["normal","grey_plaster",2048,0,null]],["grey_roof_tiles_nor_gl",19602699,1272585,"da3d8f7cba28effe613bbfb3b9ee0c2fecf31240458de81d2775875e39de355b",["normal","grey_roof_tiles",2048,0,null]],["pavement_02_nor_gl",20875284,1421104,"bc20da6f9b24a4219e749a7926fe17580a354d70180d4a450ad94832df4c4905",["normal","pavement_02",2048,0,null]],["shrub_03_diff",22296388,692120,"0b0da20262f579c199ab30b0b92c4566191972561200ac31bb1b57accfdb1db1",["plant","shrub_03",2048,0,null]],["flower_gazania_diff",22988508,543854,"c26d5e0677f41b97eeeb29e64a9d6a734bb118f51b5ff1b9809f404f5a8a220a",["plant","flower_gazania",2048,0,null]],["grass_medium_02_diff",23532362,262305,"800ea45efdc4fe0e39354c9d9c8d683846cbb3f5578a1033cf7b9c508a48e42c",["plant","grass_medium_02",2048,0,null]],["fern_02_diff",23794667,509875,"748ea5c717a26516a5fe174dc05317c5974cb681cd1cec5b204fd0ba8c3cb353",["plant","fern_02",2048,0,null]],["leaves0",24304542,400848,"604e92bc22ef20b6bda9db7bb3adc5ab8a73d02bf44089ededd6bc61f31ca673",["lossless","leaves0",1024,0,null]],["leaves1",24705390,434248,"0855cc4c04e828e161f2d5a69d1a9147c1086d21f9600a341fe501b8e8ec5d02",["lossless","leaves1",1024,0,null]],["leaves2",25139638,430172,"cae66729773a36e8098f1680b2d5ed5d3f66878dfc21a28db3d6d5102a229bee",["lossless","leaves2",1024,0,null]],["leaves3",25569810,924824,"6fd771e943022ed77ebf2d9ef42efe07e6c7cbfc12d92cfe1cf1341708a371f7",["lossless","leaves3",1024,0,null]],["industrial_sunset_puresky.sky",26494634,486004,"14e11f6590772fb4dfbae40ba5dfeb8e34b3bf7cdb7e69c7b9edfda06f5b3ab8",["sky",null,2048,513,"397433269127d90eee9199085bc180ea33ad465c7d0008e30b107a0438e6dd57"]],["kloofendal_overcast_puresky.sky",26980638,459734,"f966ba08e303b8d97cf35c24513956e2ccf0a1ae262645edf452b3f7f0594aa9",["sky",null,2048,513,"4b6cca7f2e77fd744935e4268c1237e813d9e8d4d5896d99c6e8b8b3f20ee823"]],["qwantani_dawn_puresky.sky",27440372,393552,"cfef1653a530fc432c89a54c7930710c9d52249092f93ff853a09e39257535e9",["sky",null,2048,513,"6d4876e5eaeccde6bbbe0b0efc82c88dd2f99aa364d13a560d21612d5378374a"]]],"imgs":26,"parts":["d44c5cace0fb38f448f1ca3927a421d650ed53b484e5fa1b2bb264e7b62bc237","ce7be01e9c0d23ea54eb1c2b6c1ab19c55c54a30c8b31ebc80cb6e4d7c7ec6ca","18fb88948f99d4aa1811d35b47ab75778d3e02b6283337ea8067aa453cf4b0f3","c686a8d997fa76c9b52470336ebfd74d63ee208674bbe38cedf5fba63cc8988b","4c6953c8eef729dee8e5f86054fa1f907ae6e63d12172d37fb4497353bfae3de","90fade3c1501d1da4f41a027f76eea4f4081942305684804a8b47488039ebfb2","9d22918cfa2e60f6cbe08c278dfc0b50400e9a3f7fd42bd6955cc3f21118c4fc","5f95014b5252eaeac160b793ee9ba9bd143ae6c73901acb01af1334d7bb14fdd","dd5083ce044a5cc6c85def2d70f08b236c017678dfd3b566065aeb4e5baad3f9","076672463f09cbfab6d925706f216285f9ad852f79f1901b1f0df5fd507aac83","f0aba6bee471547a736b8499a7f0146ec00a327e48730087e35acd836134ba9f","08b4c3c1e7f9b86e1b13aa739eb592f2fca338268ce2444fd1a0faa367c4a6cd","58b41e50cae93383aa63bd1ed742dd18dab981dd5d47c75492ff2813713bc033","a2c64f8456ea2dbb05ae9aaa0851c491fa1fda07971add5799d208aea180dbd4","a91b344285d8f3f41420044e155a622e9e6f6520513c635867540e66bb0f5417","cde4a5edaf4063d8a498a798367d0651b2ad0ea83e66fba270695cd2a7da1e38","9ae61db772077720e8f6d1b43c0425b5b60ef546d38eaf51e682c2921d4361bb","f788671ff5fbaf8b915553f69902f477b9af90dd0b845efe3d1a8874465a2ddb","65053bfdb70a544057b31fda657c6f661ace91a7134ae384a2e80b9ba264dece","6da9a9fd5c269649dcd26cead5cd6a158cc8e02761eee1723d04f0a57b0de61c","df4dc533608962402005f39f6b24e333b136585eb10a8359b0528b8d0421738a","6d42d5858948f00fa533d6fb1d6c06d522079df546043ab1e3b0ef504c39dced","47f1a07d364587732e8882322bd8c3fe0b8ebcbfe9b5bc5e21bbbc0d917bdb76","f45c797abc9a2ecd9860cb057367df867957dab8781241179635b2255bb59dc5","e31ec67edb277745a4525b6e730e004d24fe6ca4cf737e53df730bd14b2629ec","c0254a5ee5dfad9bc6e5c0bf134cec2e0fda309da76c87ab9a567b46fb540968","75057efa97efdd315bda4c83cdddd75b7dcc6e705a5d79f99206c341918c2f3f","e8482b05e9648f1cf866a35135f685aa50692e3da94495a9d5a61bb449c08cba","8c0349eecd49d5f54e99dd595771695164e075cd13cdd91117e9db7b5ad2438d","5b3fb8375fd229f8596297199ef3babfd9987007327faf24bc7064f5b4a2f1bc","1ecbd3ae9603c62b8b08a1d4d97f0e000a6caf16d54d2e7f7fac0a10ea006fbd","be56292aa2aa7f203eaf1b0b8bb3c931addf46370ab5276a74bfb94d062b0b3a","50e985341d0b1d20b13187dd50bec8b0f63f5a4a2eaf299594490913e845033a","c263302939161d4bb51fcaa846db3837364d20e0b4f98cd07caa00cea0897070","d3d337a6bf052455f01d0b8673f4ab3e0a68105c803edb7e41227fecb448ee87","8479f55f75dbfb3b7071e5adfb3f22ba2245b71106c262f03314c7ba51836535","2cfb785e746d8efa0df7ccfa185b337e9fdaae701ad84338f636226dedfba195","872c6649ddc87d208a8b53b1f7272b3007e4b3d69f4f4d492071449c927f53a8","f683688a41a1f920165b69f14a338216cfd128c7d5e2e61cf6f0500b112d23cd","0b2507f0d5a208cee02d69647427aca81bc97a13f4855547810f564758d110c2","0b217e36960f132b08179318a80f7ce63dca850f947aa2f8cc4b48f4107df2aa","f0b9551f4f0ca4f13f5331318b24de9cbad5b55fc6521d6930aa68d9c2529880","9325470cae87e841f428eb706db6d9fa208ac750f1ff65e221e422a4c90f35d0","c3384209b35bcc5e884f3e67cc35b0309fadee283f95bb513f9294e407246ff0","1fb3cf4ba3b315b393178d0aa77179bad07166732cc782e1b82633c5f634a30d","9d9d14354609a63ff4082a0eece43daa6040825b2fc494d87538ce569389ed58","5f3d4e5cc0087da14372152b47a625f278bb6f2965ad26c7da0af3ebcd31099a","3626fe5a903283d717bd5a54f9bab03dbf836c853b905f8bb461551e7bec1639","926798238975d2738eab9f93b9ac0281835900191dc5448406ff02058a4c2276","493cd0e3ba7bc1c0b84fb58e64ccef9ae85276f7666e3754407c8c680642bf41","426ab1c7248dc2e138bc2cf81cfe5bd8e120423f97e24c9f8fd0c13f165c148c","1057360334266857f189ff0b6ba7b25a012f90040cd8dd32808eb5363e9a6b64","8d40bdcdee43db351f30933adfc19aac20184e1c04cd3791947b35b49d608ff2","7fac44319dcd4d712e01b27cf88e95fd48620b2d785d2e1790fd99cdc669a4ac","d4ed7aff20a466606b3aaba1fe34a4b31dc200045e769a7bdb1dafeca3250925","a95b12a483e3c927999d5a175f70d133e8f30d0694b29e30ae1e83bbf5c0452a","1db31779f35ae14f16a8280e4f315f1c29c77c290334951e0646a909e3dfc2b8","928b805eb7553baf5152b3a8b3cdebae1c66234b15a518e6862d3914c65b0fd3","dc5e6772f11bd72e9177b10f4ceff0a37e87e84df867d7b09c0b022620ee2006","49080a6982eb2b3d48cf9a03dd0f6ae035a05029556039d9352b2d941007b766","d33fcdda226ac9f7fbff819eb0cd71841e3649ee22df60db8d63781ec7709e1c","01cc07b82f79be05cdb4221a22c0d542f48ebc6c67ecf9abce8e238f0a2adf22","ed8a21f610b6970b0c655e42039ebcf502138b1598b258544c6a3547747495a8","188c9628c0694bde79e5c7573efe445d40ea7b3c97ee9e2fafd425bb0d828f5f","729d49d98cf0e076e1764bca3d95286e1819f22b378a1599b5010e6a1597c0c9","db8bfef0955725244b1eba66893111b4b3483c13426f6b328a6bbb9e7fbd8b2d","0a1a29239c5ab8a330463b49a3d550bc621b128c7d29a4f78bd2db058579bca0","c6db68f30ee05cbe7e3cfa9c38f0e4ce74dd1c69734a9eb1080d86e244047a75","42b92f0df563a8f5133a144dfcbcc891215d62c364000b21f14956476eb277d8","3daf1497c794e140d9513ecec771e545581a1aa0c7df3d5c4ddbefdcdf9201ef","11fece5536f02f04774a81eb569d745a80c4cdfa24b23d0082b782af4cf2cebd"],"size":393216,"last":308804,"sum":27833924,"js":52134,"wasm":1060846,"codecHash":"64362b2f003e966d7dafe75e34c5d34d937839b8fbc0960bed340585cd4f9fbe"};
+const supports28={};
+const state28=report.codec={available:[],selected:null,reason:'',ms:[],textures:[],total:0,gpuBytes:0,closed:false};
+let active28='',worker28=null,bundle28=null,cap28='';
+async function prime28(renderer,T){
+ const gl=renderer.getContext(),has=t=>!!gl.getExtension(t),req=source26||opts26.get('tex');
+ let safe=false;
+ try{safe=typeof WebAssembly==='object'&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0]))}catch{}
+ if(!safe||!renderer.capabilities.isWebGL2){state28.reason='当前图形环境使用兼容路径';return}
+ if(has('WEBGL_compressed_texture_etc')&&T.RGB_ETC2_Format&&T.RGBA_ETC2_EAC_Format)
+  supports28.etc=[[0,T.RGB_ETC2_Format],[1,T.RGBA_ETC2_EAC_Format]];
+ if(has('WEBGL_compressed_texture_s3tc')&&has('WEBGL_compressed_texture_s3tc_srgb')&&T.RGB_S3TC_DXT1_Format&&T.RGBA_S3TC_DXT5_Format)
+  supports28.bc=[[2,T.RGB_S3TC_DXT1_Format],[3,T.RGBA_S3TC_DXT5_Format]];
+ if(has('WEBGL_compressed_texture_astc')&&T.RGBA_ASTC_4x4_Format)
+  supports28.astc=[[10,T.RGBA_ASTC_4x4_Format],[10,T.RGBA_ASTC_4x4_Format]];
+ if(has('EXT_texture_compression_bptc')&&T.RGBA_BPTC_Format)
+  supports28.bc7=[[6,T.RGBA_BPTC_Format],[6,T.RGBA_BPTC_Format]];
+ state28.available=Object.keys(supports28);
+ let prefer=opts26.get('target');
+ cap28=Object.prototype.hasOwnProperty.call(supports28,prefer)?prefer:state28.available[0]||'';
+ if(!cap28||req==='gpu'||req==='source'){
+  state28.reason=cap28?'已指定材质版本':'设备未提供压缩纹理支持';return
+ }
+ if(req!=='compact'&&navigator.deviceMemory&&navigator.deviceMemory<=3&&supports28.astc&&matchMedia('(pointer:coarse)').matches){
+   state28.reason='设备报告内存偏低，采用适配纹理';return
+ }
+ if(db&&req!=='compact'){
+  // Do not fetch a second set after a user has finished an older edition.
+  let hasData=async x=>{
+   let ids=[0,Math.floor(x.parts.length/2),x.parts.length-1];
+   const validSample=await Promise.all(ids.map(async i=>{
+    const sha=x.parts[i],n=i===x.parts.length-1&&x.last?x.last:x.size;
+    return !!await valid(await storage('get',sha),{sha,n})
+   }));
+   return validSample.filter(Boolean).length
+  };
+  let [k,a,r]=await Promise.all([hasData(compact28),hasData(manifest.gpu),hasData(manifest.hd)]);
+  state28.samples=[k,a,r];
+  if(!k&&(r===3||a===3&&supports28.astc)){state28.reason='延用已下载的材质';return}
+ }
+ const chunk=T.ShaderChunk.normal_fragment_maps,find='vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;';
+ if(!chunk.includes(find)){state28.reason='当前着色器使用兼容路径';return}
+ // For HD normal maps, independent luminance and alpha store tangent X and Y.
+ // The original preview maps are RGB. All sample indices are in tangent space.
+ T.ShaderChunk.normal_fragment_maps=chunk.replace(find,
+ 'vec4 nm28 = texture2D( normalMap, vNormalMapUv );\n'+
+ 'vec3 mapN = nm28.xyz * 2.0 - 1.0;\n'+
+ 'if(textureSize(normalMap,0).x==2048){mapN.xy=nm28.ra*2.0-1.0;mapN.z=sqrt(max(0.0001,1.0-dot(mapN.xy,mapN.xy)));}');
+ active28=cap28;state28.selected=active28;
+}
+function stop28(final=false){
+ if(worker28){worker28.terminate();worker28=null}
+ if(final){bundle28=null;state28.closed=true}
+}
+function workerRequest28(body){
+ return new Promise((resolve,reject)=>{
+  const w=worker28;
+  if(!w){reject(Error('材质线程未就绪'));return}
+  let done=false;
+  const abort=msg=>{
+   if(done)return;done=true;clearTimeout(watch);
+   stop28();reject(Error(msg))
+  };
+  // An inactive mobile tab can stop workers for a while. Do not discard it just for losing focus.
+  const check=()=>{if(document.hidden)watch=setTimeout(check,18000);else abort('材质转换超时，可继续或切换原图')};
+  let watch=setTimeout(check,60000);
+  w.onerror=e=>{e.preventDefault();abort('此浏览器未能运行纹理转换，可切换原图')};
+  w.onmessageerror=()=>abort('材质线程数据中断');
+  w.onmessage=e=>{
+   if(!e.data.ok){abort(e.data.error);return}
+   clearTimeout(watch);done=true;
+   w.onerror=w.onmessageerror=w.onmessage=null;resolve(e.data)
+  };
+  try{w.postMessage(body,[body.bytes])}catch(e){abort('材质传输失败')}
+ })
+}
+async function initCodec28(){
+ if(worker28)return;
+ if(!bundle28)throw Error('缺少纹理解码资源');
+ let data=await inflate26(bundle28),view=new DataView(data.buffer,data.byteOffset,data.byteLength);
+ let bytes=view.getUint32(0,true),js=data.subarray(4,4+bytes),wasm=data.slice(4+bytes);
+ if(js.length!==compact28.js||wasm.length!==compact28.wasm||await digest(data.buffer)!==compact28.codecHash)throw Error('解码资源未通过校验');
+ const local=async()=>{
+  if(!window.makeBasisJob28)await innerScript25(new TextDecoder().decode(js));
+  if(!window.makeBasisJob28)throw Error('未能启动材质转换，请切换原图');
+  let worker={terminate(){this.done=true},done:false};
+  const consume=makeBasisJob28(m=>{if(!worker.done)worker.onmessage?.({data:m})});
+  worker.postMessage=body=>setTimeout(()=>{if(!worker.done)consume({data:body})},0);
+  worker28=worker;state28.engine='inline';
+  let r=await workerRequest28({kind:'init',bytes:wasm.slice().buffer});
+  if(!r.ready)throw Error('本地转换未启动')
+ };
+ if(typeof Worker!=='function'){await local();return}
+ let uri=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+ try{
+  worker28=new Worker(uri);state28.engine='worker';
+  let ready=await workerRequest28({kind:'init',bytes:wasm.slice().buffer});
+  if(!ready.ready)throw Error('纹理转换未就绪')
+ }catch(e){stop28();state28.workerUnavailable=true;await local()}finally{URL.revokeObjectURL(uri)}
+}
+async function transcode28(name,meta,data){
+ let t=performance.now(),[kind,key,n]=meta;
+ if(kind==='sky')return await render26(name,meta,data);
+ if(kind==='lossless')return await decode25(new Blob([data],{type:'image/webp'}),n,n);
+ if(kind==='codec'){
+  bundle28=data;await initCodec28();
+  state28.launchMs=Math.round(performance.now()-t);return null
+ }
+ if(!worker28)await initCodec28();
+ let alpha=kind!=='color',[target,fmt]=supports28[active28][+alpha],small=target===0||target===2;
+ const row=await workerRequest28({kind:'texture',target,alpha,small,n,bytes:data});
+ if(row.mips.length!==Math.log2(n)+1||row.mips[0].width!==n||row.mips.at(-1).width!==1)throw Error('纹理未形成完整分级');
+ const ms=Math.round(performance.now()-t);
+ state28.ms.push(ms);state28.total+=ms;
+ return {fmt,mips:row.mips,bytes:row.bytes}
+}
+
+async function selectProfile26(){
+ const supports=window.astc26();
+ report.astcAvailable=supports;
+ let mode=source26||opts26.get('tex');
+ report.choice26=mode;
+ let handheld=matchMedia('(pointer:coarse)').matches||innerWidth<=760;
+ let use=handheld&&supports;
+ if(supports){
+  if(mode==='gpu')use=true;
+  else if(mode==='source')use=false;
+  else if(db){
+   let known=async profile=>{
+    const samples=[0,Math.floor(profile.parts.length*.5),profile.parts.length-1];
+    return (await Promise.all(samples.map(async i=>!!await storage('get',profile.parts[i])))).filter(Boolean).length
+   };
+   let [m,c]=await Promise.all([known(manifest.gpu),known(manifest.hd)]);
+   if(m>c)use=true;else if(c>m)use=false;
+  }
+ }
+ hi=active28?compact28:use?manifest.gpu:manifest.hd;
+ report.profile=hi.compact?'compact':hi.gpu?'gpu':'source';report.hdCount=hi.parts.length+manifest.earthFull.blocks.length;
+ report.hdSize=hi.sum+manifest.earthFull.n;report.hdFiles=hi.files.length-(hi.compact?1:0);report.totalSize=report.coreSize+report.hdSize;
+ report.hdStatus='waiting';report.earth=false
+}
+async function inflate26(buf){
+ if(window.gunzip25)return new Uint8Array(window.gunzip25(new Uint8Array(buf)));
+ return new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+}
+async function earthPixels26(data,N,sha){
+ let bytes=new Uint8Array(N*N*4),delta=new Uint8Array(data);
+ if(delta.length!==bytes.length)throw Error('地表尺寸异常');
+ for(let j=0;j<4;j++)for(let k=0;k<N*N;k++){
+  let at=k*4+j;bytes[at]=delta[j*N*N+k]+(k%N?bytes[at-4]:0)
+ }
+ if(await digest(bytes.buffer)!==sha)throw Error('地表原像素未通过核对');return bytes
+}
+const pendingEarth26=new Map();
+async function applyEarth26(){
+ const p=manifest.earthFull;
+ await getTerrain271();
+ let buf=await new Blob(p.blocks.map(k=>pendingEarth26.get(k.sha))).arrayBuffer();
+ if(!await valid(buf,p))throw Error('地表图未就绪');
+ const original=await earthPixels26(await inflate26(buf),400,p.full);
+ window.swapSpectra26(original);report.earth=true;pendingEarth26.clear();
+ report.earthHash=p.full
+}
+async function render26(name,meta,buf){
+ if(meta[0]==='sky')return await decode25(new Blob([buf],{type:'image/webp'}),meta[2],meta[3]);
+ let payload=await inflate26(buf);
+ if(await digest(payload.buffer)!==meta[4])throw Error('显存纹理校验失败 '+name);
+ return payload
+}
+
+
+function updateCore25(force=false){
+ let now=performance.now();if(!force&&now-displayTime25<65)return;displayTime25=now;
+ let loaded=report.coreBytes;
+ for(let [sha,n] of inflight25)if(!all25.has(sha))loaded+=n;
+ let pct=Math.min(100,Math.floor(100*loaded/totalCore25));
+ $('fill').style.width=pct+'%';
+ if(report.phase==='download')show('漫游资源　'+fmt(loaded)+' / '+fmt(totalCore25)+'　'+pct+'%');
+ $('ledger').textContent='启动分片已核验 '+report.coreParts+' / '+startup25.length+'　·　缓存命中 '+fmt(report.cached);
+ $('downloads').textContent=report.note||(source26?'全部资源已内置　·　无需联网':'进入后可边走边加载高清细节　·　约 53 或 81 MB');
+}
+function record25(err,key){
+ report.errors.push([key.slice(0,12),err?.message||String(err)]);
+ if(report.errors.length>45)report.errors.shift();report.broken++;
+}
+const pausePoint25=()=>!holdDownload25?Promise.resolve():new Promise(ok=>wake25.push(ok));
+function resume25(){holdDownload25=false;for(let ok of wake25)ok();wake25=[]}
+async function read25(p,dir,root,attempt){
+ let partial=partial25.get(p.sha);
+ let from=partial?.length||0,ctl=new AbortController(),timer,read=0;
+ const renew=(ms)=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),ms)};
+ report.requests++;
+ try{
+  renew(root===0?(dir==='a'?17100:28000):17200);
+  let args={signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'default'};
+  if(from)args.headers={Range:'bytes='+from+'-'};
+  const own=dir==='k'||localBlocks28.has(p.sha);
+  let r=await fetch((own?'':roots25[root])+dir+'/'+p.sha+'.bin',args);
+  if(!r.ok){if(root>0&&[401,403,429].includes(r.status)){blockedRoots271.add(root);stats271.denied.push([root,r.status])}if(r.status===416)partial25.delete(p.sha);throw Error('HTTP '+r.status)}
+  let range=r.status===206;
+  if(range){
+   if(!from)throw Error('分片起点异常');
+   let q=r.headers.get('Content-Range');
+   if(q&&q!=='bytes '+from+'-'+(p.n-1)+'/'+p.n){partial25.delete(p.sha);throw Error('返回的字节范围不符')}
+  }else{from=0;partial=null;partial25.delete(p.sha)}
+  let bytes=new Uint8Array(p.n);if(from)bytes.set(partial);
+  let rdr=r.body?.getReader();
+  const add=a=>{
+   report.transferred+=a.byteLength;
+   if(from+read+a.byteLength>p.n)throw Error('响应长度超出清单');
+   bytes.set(a,from+read);read+=a.byteLength;
+   inflight25.set(p.sha,from+read);
+   if(dir==='a'&&!p.later)updateCore25()
+  };
+  try{
+   if(rdr){
+    while(true){renew(20000);let {value,done}=await rdr.read();if(done)break;add(value)}
+   }else add(new Uint8Array(await r.arrayBuffer()))
+  }finally{
+    if(from+read>0&&from+read<p.n)partial25.set(p.sha,bytes.slice(0,from+read))
+  }
+  if(from+read!==p.n)throw Error('仅收到 '+(from+read)+' / '+p.n+' 字节');
+  partial25.delete(p.sha);
+  if(!await valid(bytes.buffer,p))throw Error('SHA-256 不符');
+  report.originBytes[root]+=p.n;report.reused+=from;
+  return bytes.buffer
+ }finally{clearTimeout(timer);inflight25.delete(p.sha)}
+}
+async function get25(p,dir){
+ let hd=dir!=='a'||p.later;
+ if(self26&&embedded.blocks[p.sha]){
+  let val=embedded.blocks[p.sha],st=atob(val),a=new Uint8Array(st.length);
+  for(let j=0;j<st.length;j++)a[j]=st.charCodeAt(j);
+  if(!await valid(a.buffer,p))throw Error('内置资源核验失败');
+  delete embedded.blocks[p.sha];
+  if(!source26&&webpage27&&db){
+   if(await storage('put',p.sha,a.buffer)===p.sha)report.persisted+=p.n
+  }
+  if(!all25.has(p.sha)){
+   all25.add(p.sha);report.bytes+=p.n;report.parts++;report.bundle=(report.bundle||0)+p.n;
+   if(hd){report.hdBytes+=p.n;report.hdParts++;updateMeter25()}else{report.coreBytes+=p.n;report.coreParts++;updateCore25(true)}
+  }
+  return a.buffer
+ }
+ if(source26)throw Error('此离线包未包含所需资源');
+ let buf=await storage('get',p.sha),local=await valid(buf,p),saved=local;
+ if(!local){
+  if(buf)report.failedCache++;
+  let last;
+  for(let i=0;i<4;i++){
+   if(hd)await pausePoint25();
+   let prefer=0;
+   let base=dir==='k'||localBlocks28.has(p.sha)?0:routeOrder27[i];if(base&&blockedRoots271.has(base))base=0;
+   try{
+    buf=await read25(p,dir,base,i);
+    if(base!==prefer)report.recoveries=(report.recoveries||0)+1;
+    last=null;break
+   }catch(e){
+    last=e;record25(e,p.sha);
+    if(i===3||navigator.onLine===false)break;
+    report.retries++;
+    if(!hd){report.note='正在重试　·　保留已校验的资源';updateCore25(true)}
+    await sleep(250*2**i+Math.random()*220)
+   }
+  }
+  if(last){
+   let problem=Error((hd?'高清分片':'启动分片')+'获取中断 · '+last.message);
+   problem.network=true;throw problem
+  }
+  if(db)saved=await storage('put',p.sha,buf)===p.sha
+ }
+ if(!all25.has(p.sha)){
+  all25.add(p.sha);report.bytes+=p.n;report.parts++;
+  if(local)report.cached+=p.n;else report.network+=p.n;
+  if(saved)report.persisted+=p.n;
+  if(hd){report.hdBytes+=p.n;report.hdParts++;updateMeter25()}else{
+    report.coreBytes+=p.n;report.coreParts++;report.note='';updateCore25(true)
+  }
+ }
+ return buf
+}
+async function innerScript25(code){
+ let s=document.createElement('script');s.textContent=code;
+ document.body.appendChild(s);s.remove()
+}
+async function unpack25(name){
+ let p=packs[name];
+ let b=new Blob(p.blocks.map(k=>core25.get(k.sha)));
+ if(b.size!==p.n||await digest(await b.arrayBuffer())!==p.sha)throw Error('启动资源合并不完整 '+name);
+ report.startup.push([name,p.n,p.sha]);
+ if(p.mode!=='gz')return b;
+ if(window.gunzip25)return new Blob([window.gunzip25(new Uint8Array(await b.arrayBuffer()))]);
+ return await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob()
+}
+async function decode25(blob,w,h){
+ let link=URL.createObjectURL(blob),im=new Image();im.decoding='async';
+ try{
+  if(im.decode){im.src=link;await im.decode()}else await new Promise((yes,no)=>{im.onload=yes;im.onerror=no;im.src=link});
+  if(im.naturalWidth!==w||im.naturalHeight!==h)throw Error('材质尺寸与清单不符');return im
+ }finally{URL.revokeObjectURL(link)}
+}
+async function previews25(){
+ const file=await unpack25('appearance');
+ let offset=0,queue=[];
+ for(let o of packs.appearance.index){
+  let part=file.slice(offset,offset+o.length,o.fmt);offset+=o.length;
+  queue.push(async()=>{images[o.name]=await decode25(part,o.w,o.h)})
+ }
+ if(offset!==file.size)throw Error('预览清单长度错误');
+ await Promise.all(Array.from({length:4},async()=>{while(queue.length)await queue.shift()()}))
+}
+async function makeScene25(){
+ let small=await Promise.all([unpack25('city'),unpack25('library'),unpack25('scene'),unpack25('earth'),previews25()]);
+ Object.assign(assets,JSON.parse(await small[0].text()));
+ let n=packs.earth.dims,bytes=await earthPixels26(await small[3].arrayBuffer(),n,packs.earth.full);
+ assets.earth={n,bytes};
+ await innerScript25(await small[1].text());await innerScript25(await small[2].text());core25.clear();
+ if(!window.THREE||!window.buildTown)throw Error('当前浏览器无法初始化三维程序')
+}
+
+
+function updateMeter25(force=false){
+ let now=performance.now();
+ if(!force&&now-displayTime25<100)return;displayTime25=now;
+ let incoming=0;for(let [sha,n] of inflight25)if(!all25.has(sha))incoming+=n;
+ const st=report.hdStatus,pct=st==='complete'?100:Math.min(99,Math.floor((report.hdBytes+incoming)*100/report.hdSize));
+ let badge=$('detail25'),arg=st==='error'?'高清续传':st==='paused'?'已暂停':st==='complete'?'高清就绪':'高清 '+pct+'%';
+ badge.querySelector('span').textContent=arg;badge.style.setProperty('--progress25',pct+'%');
+ badge.classList.toggle('warn25',st==='error');
+ if(st!=='complete')badge.hidden=false;
+ if(!$('sum25'))return;
+ downloadPanel27();
+ $('sum25').textContent=st==='complete'?'已加载':pct+'%';
+ $('slide25').style.width=pct+'%';
+ $('read25').textContent=st==='error'?'网络或解码中断。已加载的场景可以继续漫游。':st==='complete'?'已换上完整材质和四套天空。':st==='paused'?'下载已暂停，可继续漫游。':report.hdBytes===report.hdSize?'高清分片已齐，正在逐张换入场景。':'后台加载中，可随时返回街景。';
+ $('size25').textContent='已校验 '+fmt(report.hdBytes)+' / '+fmt(report.hdSize)+'，'+report.hdParts+' / '+report.hdCount+' 片。'+(hi.compact?'紧凑版纹理 ':hi.gpu?'适配纹理 ':'原图纹理 ')+report.decoded+' / '+hi.imgs+' 张，天空 '+report.skyCount+' / 4 套。已应用 '+report.hdApplied+' / '+report.hdFiles+' 项。';
+ if(st==='loading'&&incoming)$('size25').textContent+=' · 正在接收 '+fmt(incoming);
+ $('err25').textContent=failed25;
+ if(hi.compact&&st==='complete')$('size25').textContent+=' · '+state28.selected.toUpperCase()+' · '+state28.textures.length+' 张已上传';
+ $('pause25').hidden=st==='complete';
+ $('pause25').textContent=st==='paused'?'继续下载':st==='error'?'从断点继续':'暂停下载';
+ for(let b of document.querySelectorAll('#opts25 button'))b.setAttribute('aria-pressed',b.dataset.mode===report.quality?'true':'false');
+ $('choice25').textContent=({auto:'按移动时的绘制速度调整画面分辨率。',sharp:'优先保留细节，设备可能更容易发热。',cool:'减少绘制像素，关闭环境光遮蔽。'})[report.quality];
+ $('res25').textContent=report.resolution.join(' × ')+' 像素'+(report.movingFps?' · 最近移动约 '+report.movingFps+' 帧/秒':'');
+ $('meter25').textContent='v'+V+'　·　首帧 '+(report.readyMs/1000).toFixed(1)+' 秒。已验证 '+fmt(report.bytes)+'，其中本地读取 '+fmt(report.cached+(report.bundle||0))+'，请求取得 '+fmt(report.network)+'，重试 '+report.retries+' 次。'+(source26?'全部来自本地文件。':report.store?'已存入本机 '+fmt(report.persisted)+'，浏览器清理存储后需重新下载。':'本机缓存空间不足或存储未启用，关闭页面后可能需要重载。')
+}
+function toggleDownload25(){
+ if(report.hdStatus==='complete'||report.hdStatus==='waiting')return;
+ if(report.hdStatus==='error'){resume25();failed25='';runHD25()}
+ else if(holdDownload25){resume25();report.hdStatus='loading'}
+ else{holdDownload25=true;report.hdStatus='paused'}
+ updateMeter25(true)
+}
+// Same immutable blocks as 2.7.0. Fetch runs of adjacent blocks at once on a cold cache.
+// No data becomes executable or enters the local asset cache before SHA-256 verification.
+const layout271={"each":8,"boot":"7f10746b8fa15331a4bf382cac55b51a5e7366ca57add1aa245ae93bb5f14d84","earth":"296385671fc0c53a9063af738a9fd925b4c0a6544b6b61f2a7d4e60e986ced3f","p":["e58d68937647393852403a8b181c5fdc401593dff51726666759cbc38513b85e","452331bb67efceb1aa3e121915015e2115b7bcb052be2c54deeeb02d083163e2","12b9f2ed044d361bc08275dca5aca3074b6a214a83fc61d2d93b6851c8555dc6","15a3e1724c97c444ff9d29a7083c4c7d90fbba363a9d8ce3c88df592de9bf6b1","5a69e179f2e727d9c3f8c075e21054d48ac10e3d8b3aeaca4df6eaa2f4472921","12cbd13d102343ae7aab7cdb5c514bb785df570cf750041e6113d6e6b66ec9f1","8510cc9f17ac9f43b7132404549ed72c9bd5ed3b6c376388cd6fdb6457f4cf36","ca20ad6185ba9a342618607805bcdfec4c995672ef09f26ccc185b8bc29d6f2b","f86d254592938d6514835f05c66474cd98605a0d6304093e6de837fe09b24548","795941624dfdba0e462ff9e686fba95a1ad257293f981d188a6c046890132d23","cf56283b2e7257e9953627dc917a0faeb628be1b41bd8954f7787f2662eaf3e1","8001b570cdd3dbab9285f374e01cab83c9919a81096441e1f8653df8195c785b","466999c55011224f39f4b0de620b83b0488506f574637a9a5efbde08a5343560","6dccd2a92387906f8e18a9a434c256a9addf26c53cbb2a3e64e02710484ebc66","60a4ad11f07338410935809d766fbd239f0244644e2cfdfca985bfccea852f0a","5ab626f2dc668461d43ad4e818848d0391260940899d97a39976c428037a4f48","ec63168a5b17fdab234a13849464ef891d7eec1f1966bb16c8e1209f13276bf8","8d0a2d1cb7d183e324850a63fdcb80cdf5fc44e0a55a346f5b795744ce29a2e8","a6a6383d424fcc2ad775d828af377c8574000a916c55ce66345f2baeac47335e","d9b781a0a4156c6d40f7182d1282e3e23deb9636ce9a2f44e359c0ecc50b7930","13c8af415d0239c4a1f0e1e3a88651f4c9d8df8aed3b004d7503ce49cea8e33f","8eb007375196bb1ef4c7f48dfbbb4e59c91356395bc9b4d2d88e15c2a46406c0","60aed027a49a3b62df340267db2934e4f45e4f0980c0eca235afe5f61dbd404c","a26bc9ff6de01ee5676e36ce5a7a407767464cf8efbd17a7d202ff50d83ece7b","b8e8887318ae707fa6104f068aa464664e2f53731b896e0371bc5ab2cc12724e","19b176c1d483ad0683d30267e0447e0b3fd4f9255d0c3c6d1d27d2c299f1419a"],"g":["ef713e2b093857fe2f38465851578c6329c528bd629c00e8c4ea651071fb8e69","e5076031450bf2bf81b4ec119bfc03dd5fd95e3744b409447b7b65d0b8a6f5ff","85deb96c3577b6a80e9221457b53f57bccff129aecf08168bfe52a4034316d00","f538dccd46194c6e81e5dedf95a48e704c29a59344e105948d430171fffb6655","7503eae34d317ed350441378ec5a5ba9fe0068c17a2897aac2101bc1b6f9fd0a","905197c8784e6e6e84e7b1cf7099759da9f7e9ccfe88a76092ea1423130d1fa5","6260a36a879c2f187c71f903ed2070659d6b627ab260d4a7b07d490f00203912","2be06a36d33c8ca044e684d87ac54f6fe43c08f58f9bb49d2713ce10f54ff49b","9b1cddbb758526e9a1d4bc24d80e39bb39b2c723ec2ba4da924733627800639a","97b106fb0813ad3c6268fc99107d8985df1f2a450cac9467290831c8a4429fe5","63b22c861a6bc0f5dbe4d0cc2f51681809c7e50e8448db2b8e3546e158dca8bc","4170fdc67bef0807e8668c7812a2bb0d0404f535fb0d6734b17ad26fd3bb592b","97fae36f3005630c558d527065dfcd33d198e1909d3cfd5eb07ca9a3c2ac5a73","87efe79c478d6f5292b56e6458fb4af668f00f4e823c49654c7fb86864279d65","f60b5b9447893ab5625f0c7bdee48fb8d95b19efe3fae85a98a8ccf5f1398202","d97b888c5d5b6fbf8ea669dfa6f0d49f097596bba3b5c88c6762ed48ac5637b8","b3d858536fb78963e7e345b6599fc1f955e02d532f40f2a29808019c729bdac6"],"k":["df32c16b27c39cbb0af9530808eaf129af2ce44fbaa0679c0f12f8267854f234","6e0360359fe3f095dece631ebcce1547a1a6302b32f16d93b7beba2328fa65e5","844cdd8fd78a60c5c24ab99bb1ec14b75c02950581286e1453ad5520c39abf32","f7301f8a81a5ea2c146573931c5f84fda914d612aca03675a9350229e8f8070a","fa16f620cbf5d00da607a54c9f9af5a9c1ea8e31381605746d28e67cb1a11bb8","1c0674b62af8d7db2ee3124d86737ecbf5b23ca9109dcafa169cfc8b0c98ef0e","b3f16a302461ac8636191ea0ce04b8bde497524d69eee4415bc9de28d4de2519","73d2c1295fbcad1c7548465a6dd7f59d1040a802928d67d067d9dcea3e6d3846","4527c20f4540263259ce396696c0f1f3d6ac74864f9d2452071ab40de2351c9c"]};
+const stats271=report.transport={revision:2,parallel:[],denied:[],timeline:[],groups:0,range:0,complete:0,hitBytes:0,damaged:0,groupBytes:0,switched:0,peak:0,partial:0,retriedSize:0,blocked:0};
+const groupMode271=!source26&&opts26.get('groups')!=='off';
+const pulse271=()=>{if(report.phase==='download')updateCore25();else if(report.phase==='ready')updateMeter25()};
+const count271=(p,dir,cache,stored)=>{
+ if(all25.has(p.sha))return;
+ all25.add(p.sha);report.parts++;report.bytes+=p.n;
+ if(cache)report.cached+=p.n;else report.network+=p.n;
+ if(stored)report.persisted+=p.n;
+ if(dir==='a'&&!p.later){report.coreBytes+=p.n;report.coreParts++;report.note='';updateCore25(true)}
+ else{report.hdBytes+=p.n;report.hdParts++;updateMeter25()}
+};
+const groupsInFlight271=new Set(),blockedRoots271=new Set();
+const networkProfile271=navigator.connection,smallLink271=!!(networkProfile271?.saveData||/2g/.test(networkProfile271?.effectiveType||'')||networkProfile271?.downlink&&networkProfile271.downlink<1.2);
+let depth271=smallLink271?1:2,countFast271=0;
+const fallbackQueue271=[];let activeFallback271=0;
+function reportSpeed271(ms,n,ok,offset,wait,received){
+ if(stats271.timeline.length<70)stats271.timeline.push([Math.round(ms),n,ok,offset,wait?Math.round(wait):0,received]);
+ let prior=depth271;
+ if(!ok||ms>14800){depth271=1;countFast271=0}
+ else if(ms>7100){depth271=Math.max(1,depth271-1);countFast271=0}
+ else if(n>950000&&ms<5000&&!smallLink271){if(++countFast271>1){depth271=Math.min(3,depth271+1);countFast271=0}}
+ if(depth271!==prior)stats271.parallel.push([Math.round(performance.now()),prior,depth271])
+}
+async function fallback271(p,dir,hd){
+ if(!hd)return get25(p,dir);
+ if(activeFallback271>=2)await new Promise(ok=>fallbackQueue271.push(ok));
+ else activeFallback271++;
+ try{return await get25(p,dir)}
+ finally{if(fallbackQueue271.length)fallbackQueue271.shift()();else activeFallback271--}
+}
+
+function clearPartial271(p){partial25.delete(p.sha)}
+async function contiguous271(pack,start,end,take,hd){
+ let list=pack.list,offset=list.slice(0,start).reduce((n,p)=>n+p.n,0),limit=list.slice(0,end).reduce((n,p)=>n+p.n,0);
+ let p=list[start],idx=start,prefix=partial25.get(p.sha),pos=prefix?.length||0,block=new Uint8Array(p.n);
+ if(pos>=p.n){pos=0;prefix=null;clearPartial271(p)}
+ if(pos)block.set(prefix);let first=offset+pos,tail=limit-1;
+ const began=performance.now();let headersMs=0;const range=first>0||limit!==pack.size,ctl=new AbortController();
+ const options={cache:range?'no-store':'default',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal};
+ if(range){options.headers={Range:'bytes='+first+'-'+tail};stats271.range++}
+ let clock,reader,succeeded=false,received=0,initialPrefix=pos;
+ const renew=(ms)=>{clearTimeout(clock);clock=setTimeout(()=>ctl.abort(),ms)};
+ const pause=async()=>{
+  if(!hd||!holdDownload25)return;
+  clearTimeout(clock);
+  await pausePoint25()
+ };
+ async function consume(a){
+  report.transferred+=a.byteLength;stats271.groupBytes+=a.byteLength;received+=a.byteLength;
+  if(received>limit-first)throw Error('合并包超出预期长度');
+  let m=0;
+  while(m<a.byteLength){
+   await pause();if(idx>=end)throw Error('文件尾多出内容');
+   let n=Math.min(a.byteLength-m,p.n-pos);block.set(a.subarray(m,m+n),pos);pos+=n;m+=n;
+   inflight25.set(p.sha,pos);pulse271();
+   if(pos===p.n){
+    let b=block.buffer;clearPartial271(p);
+    if(await valid(b,p)){
+     let stored=false;
+     if(db)stored=await storage('put',p.sha,b)===p.sha;
+     if(idx===start&&initialPrefix)report.reused+=initialPrefix;
+     report.originBytes[0]+=p.n;stats271.hitBytes+=p.n;
+     count271(p,pack.dir,false,stored);take(p,b)
+    }else{stats271.damaged++;record25(Error('合并包内分片校验失败'),p.sha)}
+    inflight25.delete(p.sha);pos=0;idx++;
+    if(idx<end){p=list[idx];block=new Uint8Array(p.n)}
+   }
+  }
+ }
+ try{
+  report.requests++;stats271.groups++;groupsInFlight271.add(ctl);stats271.peak=Math.max(stats271.peak,groupsInFlight271.size);
+  renew(hd?(depth271===1?49000:30500):(smallLink271?18500:10900));
+  let response=await fetch(pack.path,options);headersMs=performance.now()-began;
+  if(!response.ok)throw Error('HTTP '+response.status);
+  if(range){
+   const field=response.headers.get('Content-Range');
+   if(response.status!==206||field!=='bytes '+first+'-'+tail+'/'+pack.size){
+    stats271.blocked++;throw Error('合并包未按要求返回断点')
+   }
+  }else if(response.status!==200)throw Error('合并包响应异常');
+  let count=response.headers.get('Content-Length');
+  if(count&&!response.headers.get('Content-Encoding')&&Number(count)!==limit-first)throw Error('合并包声明长度不符');
+  if(response.body?.getReader){
+   reader=response.body.getReader();
+   while(true){
+    await pause();renew(hd?36200:16000);
+    let {done,value}=await reader.read();clearTimeout(clock);
+    if(done)break;
+    await consume(value)
+   }
+  }else{
+   renew(hd?73000:26000);await consume(new Uint8Array(await response.arrayBuffer()))
+  }
+  if(idx!==end||pos)throw Error('合并包传输中断');
+  stats271.complete++;succeeded=true
+ }finally{
+  clearTimeout(clock);groupsInFlight271.delete(ctl);
+  if(hd)reportSpeed271(performance.now()-began,limit-first,succeeded,first,headersMs,received);
+  else stats271.boot=[Math.round(performance.now()-began),Math.round(headersMs),received];
+  if(!succeeded){
+   ctl.abort();
+   if(reader)reader.cancel().catch(()=>{});
+   if(pos>0&&pos<p.n&&!all25.has(p.sha)){partial25.set(p.sha,block.slice(0,pos));if(received)stats271.partial+=pos}
+  }
+  for(let i=start;i<end;i++)inflight25.delete(list[i].sha)
+ }
+}
+// A cache hole uses an individual file. A missing tail uses a bounded byte range.
+// If the host cannot serve that request, retry only the still-missing original files.
+async function gather271(pack,needed,deliver){
+ const hd=pack.dir!=='a'||pack.list[0].later;
+ if(hd)await pausePoint25();
+ const pending=new Set(needed.map(p=>p.sha)),take=(p,b)=>{if(pending.delete(p.sha))deliver(p,b)};
+ if(groupMode271){
+  if(db)await Promise.all(needed.map(async p=>{
+   let b=await storage('get',p.sha);
+   if(await valid(b,p)){
+    clearPartial271(p);count271(p,pack.dir,true,true);take(p,b)
+   }
+  }));
+  for(let a=0;a<pack.list.length;){
+   if(!pending.has(pack.list[a].sha)){a++;continue}
+   let b=a+1;
+   while(b<pack.list.length&&pending.has(pack.list[b].sha))b++;
+   if((b-a>=3||a===0&&b===pack.list.length)&&navigator.onLine!==false){
+    if(hd)await pausePoint25();
+    try{await contiguous271(pack,a,b,take,hd)}
+    catch(e){stats271.switched++;report.retries++;
+     if(!hd){report.note='正在换用分片下载　·　已核验的内容保留';updateCore25(true)}
+    }
+   }
+   a=b
+  }
+ }
+ if(!pending.size)return;
+ let left=needed.filter(p=>pending.has(p.sha)),failure;
+ stats271.retriedSize+=left.reduce((n,p)=>n+p.n,0);
+ await Promise.all(Array.from({length:Math.min(hd?2:5,left.length)},async()=>{
+  while(left.length&&!failure){
+   if(hd)await pausePoint25();
+   if(!left.length||failure)break;
+   let p=left.shift();
+   try{take(p,await fallback271(p,pack.dir,hd))}
+   catch(e){failure=e}
+  }
+ }));
+ if(failure)throw failure;
+ if(pending.size)throw Error('资源仍有缺片')
+}
+const spec271=(path,dir,list)=>({path,dir,list,size:list.reduce((n,p)=>n+p.n,0)});
+async function getLaunch271(){
+ const list=Object.values(packs).flatMap(p=>p.blocks),known=new Set(list.map(p=>p.sha));
+ let todo=list.filter(p=>!core25.has(p.sha)),extra=startup25.filter(p=>!known.has(p.sha)&&!core25.has(p.sha));
+ const done=(p,b)=>core25.set(p.sha,b);
+ let work=[gather271(spec271('boot-'+layout271.boot+'.bin','a',list),todo,done),...extra.map(async p=>done(p,await get25(p,'a')))];
+ let results=await Promise.allSettled(work);
+ let lost=results.find(x=>x.status==='rejected');if(lost)throw lost.reason
+}
+async function getTerrain271(){
+ const data=manifest.earthFull.blocks.map(p=>({...p,later:true})),pack=spec271('../fast/data/'+layout271.earth+'.bin','a',data);
+ await gather271(pack,data.filter(p=>!pendingEarth26.has(p.sha)),(p,b)=>pendingEarth26.set(p.sha,b))
+}
+const slim27=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
+const lead271=slim27?2:5,wide271=layout271.each;
+let head27=0,failedPrefetch27=false;
+const running271=new Set(),attempted271=new Set();
+function prepareGroup271(k){
+ const lo=k*wide271,end=Math.min(lo+wide271,hi.parts.length),dir=hi.compact?'k':hi.gpu?'g':'p',path=layout271[dir][k];
+ let group=[],todo=[],waiting=new Map();
+ for(let j=lo;j<end;j++){
+  const p={sha:hi.parts[j],n:j===hi.parts.length-1&&hi.last?hi.last:hi.size};
+  group.push(p);
+  if(j<head27||slot25.has(j))continue;
+  todo.push(p);slot25.set(j,new Promise(resolve=>waiting.set(p.sha,resolve)))
+ }
+ if(!todo.length)return false;
+ attempted271.add(k);running271.add(k);
+ const pass=(p,buf)=>{let cb=waiting.get(p.sha);if(cb){cb({buf});waiting.delete(p.sha)}};
+ gather271(spec271((dir==='k'?'data/':'../fast/data/')+path+'.bin',dir,group),todo,pass).then(()=>{
+  if(waiting.size)throw Error('合并分片未核对完整')
+ }).catch(err=>{
+  failedPrefetch27=true;
+  for(let cb of waiting.values())cb({err});
+  waiting.clear()
+ }).finally(()=>{
+  running271.delete(k);
+  if(upgrading25&&!failedPrefetch27)fillWindow27()
+ });
+ return true
+}
+function fillWindow27(){
+ if(!upgrading25||holdDownload25||failedPrefetch27||report.hdStatus==='error')return;
+ const pos=Math.floor(head27/wide271);
+ const last=Math.min(Math.ceil(hi.parts.length/wide271),pos+lead271);
+ for(let k=pos;k<last&&running271.size<depth271;k++){
+  if(!attempted271.has(k)&&!running271.has(k))prepareGroup271(k)
+ }
+}
+async function requestPart25(j){
+ // The current group may have been only partly read during a previous attempt.
+ if(!slot25.has(j))prepareGroup271(Math.floor(j/wide271));
+ if(!slot25.has(j))return {err:Error('等待补取材质分片')};
+ return await slot25.get(j)
+}
+
+function cpuYield25(){
+ if(document.hidden)return sleep(35);
+ return new Promise(ok=>{let done=false,id=setTimeout(()=>{done=true;ok()},100);requestAnimationFrame(()=>{if(!done){clearTimeout(id);setTimeout(ok,1)}})})
+}
+
+async function runHD25(){
+ if(upgrading25||report.hdStatus==='complete')return;clearTimeout(resumer26);
+ upgrading25=true;failedPrefetch27=false;report.hdStatus=holdDownload25?'paused':'loading';failed25='';updateMeter25(true);
+ try{
+  await pausePoint25();attempted271.clear();fillWindow27();
+  if(!report.earth)await applyEarth26();
+  for(;file25<hi.files.length;file25++){
+   const [name,a,n,sha,meta]=hi.files[file25],lo=Math.floor(a/hi.size),end=Math.floor((a+n-1)/hi.size);
+   let slices=[];
+   for(let j=lo;j<=end;j++){
+    await pausePoint25();
+    head27=j;fillWindow27();
+    let {buf,err}=await requestPart25(j);
+    if(err){slot25.delete(j);throw err}
+    slices.push(buf)
+   }
+   await pausePoint25();
+   let jpg=name.endsWith('.jpg'),item=new Blob(slices).slice(a%hi.size,a%hi.size+n,jpg?'image/jpeg':'application/octet-stream');
+   if(item.size!==n)throw Error('源文件长度有误 '+name);
+   let data=await item.arrayBuffer();
+   if(await digest(data)!==sha)throw Error('源文件校验失败 '+name);
+   await cpuYield25();
+   let im=hi.compact?await transcode28(name,meta,data):hi.gpu?await render26(name,meta,data):jpg?await decode25(item,2048,2048):data;
+   await pausePoint25();await cpuYield25();
+   let count=hi.compact?await window.applyCompact28(name,meta,im):hi.gpu?await window.applyPacked26(name,meta,im):await window.stream25(name,im);
+   report.hdApplied+=count;
+   if(name.endsWith('.sky'))report.skyCount++;else if(name!=='basis.worker'){report.decoded++;report.sizes.push(hi.gpu?[name,meta[2],meta[2]]:[name,im.width,im.height])}
+   report.files.push([name,n,sha]);
+   const next=file25+1<hi.files.length?Math.floor(hi.files[file25+1][1]/hi.size):hi.parts.length;
+   for(let j=lo;j<next;j++)slot25.delete(j);
+   updateMeter25(true);
+  }
+  if(!report.earth||report.hdBytes!==report.hdSize||report.hdParts!==report.hdCount||report.hdApplied!==report.hdFiles||report.decoded!==hi.imgs||report.skyCount!==4||streamCheck25().pending.length)throw Error('高清资源核对未通过');
+  await cpuYield25();
+  let gl=window.walkTest.renderer.getContext();if(gl.isContextLost())throw Error('图形设备中断');
+  if(hi.compact)stop28(true);clearTimeout(resumer26);report.hdStatus='complete';report.hdReadyMs=Math.round(performance.now());report.complete=true;
+  setTimeout(()=>{$('detail25').hidden=true},5200)
+ }catch(e){
+  failed25=e?.message||'高清资源等待重试';report.hdStatus='error';
+  for(let [k,v] of slot25)v.then(s=>{if(s.err&&slot25.get(k)===v)slot25.delete(k)});
+  record25(e,'高清');if(e?.network)scheduleResume26();
+ }finally{upgrading25=false;updateMeter25(true)}
+}
+async function start25(){
+ if(booting25||window.ready)return;clearTimeout(resumer26);
+ booting25=true;$('go').hidden=true;report.phase='download';report.note='';updateCore25(true);
+ try{
+  await getLaunch271();
+  if(report.coreBytes!==totalCore25||core25.size!==startup25.length)throw Error('启动资源未集齐');
+  report.coreMs=Math.round(performance.now());report.phase='files';report.note='启动资源已完整核验　·　正在生成场景';updateCore25(true);
+  show('读取地形、街道和材质');
+  if(core25.has(manifest.fallback.sha))await innerScript25(plain25.decode(core25.get(manifest.fallback.sha)));
+  await makeScene25();report.phase='scene';report.sceneMs=Math.round(performance.now());
+  await window.buildTown();if(source26==='compact'&&!active28)throw Error('请用有 WebGL 2 与纹理压缩支持的浏览器或原图版。');await selectProfile26();
+  let gl=window.walkTest?.renderer.getContext();if(!gl||gl.isContextLost())throw Error('此浏览器未能启动三维图形');
+  let err=gl.getError();report.firstFrame=err;if(err!==gl.NO_ERROR)throw Error('图形初始化返回错误 '+err);
+  report.phase='ready';report.readyMs=Math.round(performance.now());
+  $('load').hidden=true;$('hud').hidden=false;window.ready=true;updateMeter25(true);
+  setInterval(()=>{if($('sum25')&&!$('drawer').hidden)updateMeter25(true)},1250);
+  setTimeout(()=>{if((!source26&&navigator.connection?.saveData)||opts26.get('detail')==='pause'){holdDownload25=true;runHD25();report.hdStatus='paused';updateMeter25(true)}else runHD25()},150)
+ }catch(e){
+  let first=report.phase==='download';report.phase=first?'interrupted':'error';
+  record25(e,'启动');if(e?.network)scheduleResume26();show(/creating WebGL|WebGL context/i.test(e.message)?'三维图形不可用，请用支持 WebGL 的系统浏览器打开。':e.message);
+  $('downloads').textContent=first?'联网后可继续，已核验的分片会保留。':'可以使用已校验的资源重新进入。';
+  goElsewhere27();$('go').hidden=false;$('go').textContent=first?'继续加载':'重新进入';
+  $('go').onclick=first?start25:()=>location.reload();
+  console.warn('周家坪',e)
+ }finally{booting25=false}
+}
+window.loadReport=report;
+window.addEventListener('pagehide',e=>{if(!e.persisted&&active28)stop28(true)});
+window.addEventListener('online',attemptResume26);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&misses26<3)attemptResume26()});
+async function shellReady27(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext||!/^https?:$/.test(location.protocol))return 'unavailable';
+ let reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+ let active=reg;
+ if(!active.active||active.active.state!=='activated'){
+  let w=active.installing||active.waiting||active.active;
+  if(w&&w.state!=='activated')await new Promise(resolve=>{
+   let timeout=setTimeout(resolve,13000);w.addEventListener('statechange',()=>{if(['activated','redundant'].includes(w.state)){clearTimeout(timeout);resolve()}})
+  })
+ }
+ if(!active.active)return 'unconfirmed';
+ return new Promise(ok=>{
+  let pair=new MessageChannel(),timeout=setTimeout(()=>ok('unconfirmed'),24000);
+  pair.port1.onmessage=e=>{clearTimeout(timeout);ok(e.data?'registered':'unconfirmed');pair.port1.close()};
+  active.active.postMessage({type:'remember280'},[pair.port2])
+ })
+}
+
+if(!source26&&webpage27){
+ report.offline='installing';
+ shellReady27().then(s=>{report.offline=s}).catch(()=>{report.offline='unavailable'})
+}
+if(source26)start25();else idb().then(start25);document.currentScript?.remove()
+
+
+if(!self26&&navigator.onLine!==false){
+ let cover25=new Image();cover25.fetchPriority='low';cover25.onload=()=>{$('load').style.setProperty('--cover',"url('./poster.webp')")};cover25.src='./poster.webp'
+}
+</script></body></html>
