@@ -1,0 +1,24 @@
+周家坪　约 2011 年　／　考证中的三维场景　2.4.0
+非官方地图或测量成果。四个入口的坐标来源未明，保留居民给出的相对点位。外围路网、建筑与纹理包含跨年参照和推演。人名、真实住户信息和百度街景、商业卫星底片没有打包到漫游中。
+
+道路及部分校园参照 © OpenStreetMap contributors，Open Database License 1.0
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+涉及 OSM 派生的数据库部分按 ODbL 提供。参见源码中的 data/roads、data/grid、data/oldsites 和考证册。
+GlobalBuildingAtlas，Zhu et al.，2025，裁剪与简化。原始数据不同部分含 ODbL 及 CC BY-NC 4.0 许可，请在商业使用前核对原始分项。
+https://github.com/zhu-xlab/GlobalBuildingAtlas
+https://creativecommons.org/licenses/by-nc/4.0/
+CBRA 2016 与 CNBH 2020 仅作为非同期参照与模型约束。
+https://doi.org/10.5281/zenodo.7861676
+https://doi.org/10.5281/zenodo.7064268
+USGS Landsat 5，Landsat 7。地形参考 Mapzen Terrain Tiles。
+https://www.usgs.gov/landsat-missions
+https://registry.opendata.aws/terrain-tiles/
+纹理、植物与天空源素材来自 Poly Haven，CC0。部分做了重排、色彩处理、网格简化与天空裁剪。
+https://polyhaven.com/license
+Three.js r160，MIT。随附 LICENSE.txt。
+历史依据见《南郑县志》、汉中市人民政府、陕西省教育考试院及对应资料册。原始资料的许可各自独立。请保留署名与许可，避免把推演制作当作历史实拍或用于测绘、确权。
+
+
+2.4.0 补校参考　南郑区城区青年路片区棚户区改造一期项目，2019 年专项债券材料第 7 页图 1-1。图像拍摄时间不明。漫游未内嵌该图。
+https://pdf.dfcfw.com/pdf/H2_AN201903201307689319_1.pdf#page=7
