@@ -68,7 +68,9 @@ dialog .legend{padding:12px 20px;display:flex;align-items:center;justify-content
 @media(max-width:780px){.site nav a:nth-child(2){display:inline}.site nav{gap:17px}.qr canvas{width:98px}.side .mini{justify-content:space-between}}
 @media(max-width:590px){#mobileCopy{display:inline;font-size:12px}#speed{display:none}.site nav a:last-child{display:inline}.site nav{gap:15px}.tile button{aspect-ratio:1.38}.side #warm{min-height:43px;padding-top:7px;padding-bottom:7px}.side .mini{gap:5px;font-size:12px}.site nav a:first-child{display:none}#warming{padding-top:1px}.tools a:not(:first-child){display:none}section.module{margin:16px 0 30px}}
 @media(max-width:365px){.site nav{gap:9px;font-size:12px}.brand b{font-size:19px}.side{padding:14px}} 
-</style>
+.ver#method{display:inline-flex;align-items:center;color:#f7dca9;text-decoration:underline;text-underline-offset:4px;min-height:27px;font:13px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap}.side .row{display:flex;grid-column:1/-1;min-height:31px;gap:5px}.hero{isolation:isolate}.methodnote{flex-basis:100%;text-align:left;color:#d2e7dc;font-size:12px}.side .actions{gap:9px}.count{font-size:12px}.side .row .ver#method:hover{color:white}
+ @media(max-width:360px){.side .row .ver#method,.count{font-size:11px}.side .row{letter-spacing:0}}
+ </style>
 </head><body>
 <header class="site wrap" id="top">
 <div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26h42L29 16H16L3 26ZM10 26v14m28-14v14M5 40h38M18 40V29h12v11M7 17h34L25 7h-2L7 17ZM13 17l-1 4m23-4 1 4M24 29v11"/></svg><b>周家坪</b><span>陕西 · 汉中 · 南郑县城关镇</span></div>
@@ -78,7 +80,7 @@ dialog .legend{padding:12px 20px;display:flex;align-items:center;justify-content
 <section class="hero" aria-label="漫游起点">
 <div class="cover"><img id="cover" fetchpriority="high" alt="新华巷末端三维场景"><div class="cap"><span>约 2011 年　/　三维漫游</span><button id="view">查看大图 ⤢</button></div>
 <div class="controls"><div><div class="kicker" id="district">新华巷与人民银行</div><h1 id="place">新华巷末端 · 省道</h1></div><div class="cycle"><button class="cy" aria-label="上一个起点" id="prev">←</button><button class="cy" aria-label="下一个起点" id="next">→</button></div></div></div>
-<aside class="side"><div class="row"><span id="spot" class="count">机位 023　·　共 182 处</span><span class="ver">v2.7.0</span></div>
+<aside class="side"><div class="row"><span id="spot" class="count">逐片加载　·　023</span><a class="ver" id="method" href="fast.html#p23">试试合并加载 ⇄</a></div>
 <div class="actions">
 <a href="../?v=270#23" class="start main" id="enter">进入在线漫游<span>↗</span></a>
 <button class="start" id="warm" disabled>正在读取缓存</button><p id="warming" role="status">可先在这台设备上准备漫游资源。</p>
@@ -98,7 +100,7 @@ dialog .legend{padding:12px 20px;display:flex;align-items:center;justify-content
 <div class="feedback"><span id="total" aria-live="polite"></span><span>点画面预览，点「进入」直接漫游。</span></div><div class="tiles" id="tiles"></div>
 <button id="all" hidden>查看更多</button></section>
 </main>
-<footer class="wrap"><p class="bottom">画面取自三维场景。四个入口沿用居民给出的相对位置，坐标系待核。跨年影像、居民记忆与推测详见每一处的说明。<br>© OpenStreetMap 贡献者、GlobalBuildingAtlas、Poly Haven 等。<a href="../NOTICE.txt">数据与素材来源</a> · <a href="../LICENSE.txt">许可</a></p><a class="jump" href="#top">回到起点 ↑</a></footer>
+<footer class="wrap"><p class="bottom">当前使用逐片加载 2.7.0。两种方式共用已验证分片，场景和清晰度相同。画面取自三维场景。四个入口沿用居民给出的相对位置，坐标系待核。跨年影像、居民记忆与推测详见每一处的说明。<br>© OpenStreetMap 贡献者、GlobalBuildingAtlas、Poly Haven 等。<a href="../NOTICE.txt">数据与素材来源</a> · <a href="../LICENSE.txt">许可</a></p><a class="jump" href="#top">回到起点 ↑</a></footer>
 <dialog id="dialog"><img id="big" alt=""><div class="legend"><span id="caption"></span><button id="quit">关闭 ×</button></div></dialog><span id="notice" role="status" hidden></span>
 <script>
 const $=s=>document.getElementById(s),range=(a,b)=>Array.from({length:b-a+1},(_,k)=>k+a);
@@ -119,8 +121,8 @@ function showSpot(i,go=false){
  $('cover').src=src(i);$('cover').alt=z.name+'三维场景预览';
  $('district').textContent=Object.keys(groups).slice(1,-2).find(k=>groups[k].includes(i))||'周家坪';
  $('place').textContent=z.name;$('kind').textContent=z.kind;$('note').textContent=z.comment;
- $('spot').textContent='机位 '+pad(i)+'　·　共 182 处';
- $('enter').href=link(i);$('alt').href=prefix+'offline.html?v=270#'+i;
+ $('spot').textContent='逐片加载\u3000·\u3000'+pad(i);
+ $('method').href='fast.html#p'+i;$('enter').href=link(i);$('alt').href=prefix+'offline.html?v=270#'+i;
  $('meter').href=prefix+'?v=270&detail=pause#'+i;
  $('code').setAttribute('aria-label',z.name+' 在线漫游二维码');renderQR(i);
  for(const el of document.querySelectorAll('.tile'))el.classList.toggle('active',Number(el.dataset.id)===i);
@@ -271,7 +273,7 @@ async function shell(){
 }
 function doneWarm(){
  plan.stage='ready';$('warm').disabled=true;
- showWarm(plan.server?'可用上方入口进入，高清按需读取。':'启动分片已存好，上方入口可直接进入。','已备好启动资源  ✓')
+ showWarm(plan.server?'可用上方入口进入，高清按需读取。':'启动分片已存好，上方入口可直接进入。','启动资源已备好  ✓')
 }
 async function prepare(){
  if(activeWarm){hold=true;signal?.abort();return}
@@ -311,7 +313,7 @@ async function inspectWarm(){
   uiBusy=false;
   if(stock.size===queue.length)doneWarm();
   else{
-   showWarm('可先存好启动资源，选好地点后再进入。',(stock.size?'补齐启动资源 ':'提前加载 ')+((recipe.size-plan.checkedBytes)/1e6).toFixed(2)+' MB');
+   showWarm('可预存启动资源，也可直接进入。',(stock.size?'补齐启动资源 ':'提前加载 ')+((recipe.size-plan.checkedBytes)/1e6).toFixed(2)+' MB');
    $('warm').disabled=false;
    if(onlyWarm())prepare()
   }

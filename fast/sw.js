@@ -1,7 +1,7 @@
 // Never cache unrelated resources. Content-addressed assets live in IndexedDB.
 const base=self.registration.scope,ns='zhoujiaping:'+new URL(base).pathname+':',
-  key=ns+'fd7b2a0390c08ec2',url=part=>new URL(part,base).href;
-const integrity={"index.html":"cc0c2e041edb88dd6446b69d35e6a2feb7d26ff8aa8ec758b2e94e68ce478e7d","icon192.png":"67236213b0e27a26c061a3a5e454deb280c3dc15c210dcf2ac7c579bd1a4488e","icon512.png":"c06de481d73c5b08ba21114c979d65ace4df39bf576f1df570f04ff2f471dde7","poster.webp":"3e7a886cb804bb66677f403f61829243f9d1193a17b6fe671c050415641f333e","app.webmanifest":"1e4666db5c04cf6fde0465f23de0afc890f85306da512293e537c1c076fa7edf"};
+  key=ns+'498722a5a2162599',url=part=>new URL(part,base).href;
+const integrity={"index.html":"2378e65973cd0f3cd6c8ba7cdfcfb121af8d7b2e94cd5a9b5c5118ef06e89d80","icon192.png":"67236213b0e27a26c061a3a5e454deb280c3dc15c210dcf2ac7c579bd1a4488e","icon512.png":"c06de481d73c5b08ba21114c979d65ace4df39bf576f1df570f04ff2f471dde7","poster.webp":"3e7a886cb804bb66677f403f61829243f9d1193a17b6fe671c050415641f333e","app.webmanifest":"1e4666db5c04cf6fde0465f23de0afc890f85306da512293e537c1c076fa7edf"};
 async function check(res,expected){
  if(!res||!res.ok||res.redirected)return false;
  let b=await res.clone().arrayBuffer();
@@ -13,7 +13,7 @@ async function remember(cache,path,required=false){
  if(local&&await check(local,integrity[path]))return local;
  for(let i=0;i<(required?2:1);i++){
   try{
-   const requestURL=address+(i?'?v=fd7b2a0390c08ec2':'');
+   const requestURL=address+(i?'?v=498722a5a2162599':'');
    let r=await fetch(requestURL,{cache:i?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});
    if(!await check(r,integrity[path]))continue;
    await cache.put(address,r.clone());return r

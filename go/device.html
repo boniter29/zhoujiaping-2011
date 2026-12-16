@@ -14,14 +14,18 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 #stage{position:fixed;inset:0;z-index:5;background:var(--deep);overflow:hidden}iframe{width:100%;height:100%;border:0;pointer-events:none;position:absolute;inset:0}.pill{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94%,500px);padding:12px 12px 12px 16px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,49,40,.96);box-shadow:0 4px 20px #031b1450;gap:12px;color:white;overflow:hidden}.pill p{font-weight:600;line-height:1.5}.pill small{color:#cbdbd0}.pill button{background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:7px;flex:none;font-weight:600}.pill:after{content:"";position:absolute;bottom:0;left:0;width:var(--pct,0%);height:3px;background:var(--gold)}#fallback{width:100%;height:100%;display:grid;place-items:center;color:white}
 @media(max-width:760px){.wrap{width:91vw}header{min-height:65px}.brand{font-size:21px;gap:7px}.brand svg{width:30px}nav{gap:17px;font-size:13px}.hero{grid-template-columns:1fr;gap:20px;border-radius:12px}.views{grid-template-columns:repeat(4,1fr);gap:4px}.views a{aspect-ratio:1.1}.views span{font-size:12px;padding:22px 3px 5px;text-align:center}.hero .tiny{font-size:12px}h1{margin:10px 0 11px}.info{grid-template-columns:1fr;gap:15px;margin-top:19px;padding:18px 0}.info article+article{border:none;padding-left:0}.info p{margin-top:2px;font-size:13px}.counters{grid-template-columns:1fr 1fr;gap:5px 12px}.stat{padding:8px 0}.stat b{font-size:21px}table{font-size:13px}td,th{padding:10px 3px}th{font-size:12px}.actions>*{font-size:13px}.pill{font-size:14px}footer{font-size:12px}#result{padding-top:20px}.muted{font-size:13px}.rescol{display:none}}
 @media(max-width:376px){.brand{font-size:18px}.brand svg{width:24px}.wrap{width:93%}nav{gap:11px;font-size:12px}.hero{padding:17px}h1{font-size:27px}.hero p{font-size:14px}table{font-size:12px}.views span{font-size:11px}.actions>*{font-size:12px;padding:8px 9px}}
+.format{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;border-radius:7px;border:1px solid #7c9e8e;overflow:hidden;margin-top:17px}
+.format a{padding:8px 10px;text-decoration:none;font-size:14px;color:#e3ede2}
+.format a[aria-current]{color:#103d34;background:#d0e2cd;font-weight:640}label{margin-top:14px}
 </style>
 <body>
 <header class="wrap"><a class="brand" href="./"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26h42L29 16H16L3 26ZM10 26v14m28-14v14M5 40h38M18 40V29h12v11M7 17h34L25 7h-2L7 17ZM13 17l-1 4m23-4 1 4M24 29v11"/></svg>周家坪</a><nav><a href="./">选个起点</a><a href="../?v=270#23">进入漫游 ↗</a></nav></header>
 <main class="wrap">
 <section class="hero" id="home">
-<div><div class="label">本机测速　/　2.7.0</div>
+<div><div class="label"><span id="edition">本机测速　/　2.7.0</span></div>
 <h1>走进街巷，试试流畅度</h1>
 <p>打开真实三维场景，依次在四个地点转头。记录首次可走动的时间和画面的绘制速度。请保持前台，测试中可以随时退出。</p>
+<div class="format" aria-label="选择资源加载方式"><a href="device.html" id="basic">逐片加载</a><a href="device.html?fast=1" id="combined">合并加载</a></div>
 <label><input type="checkbox" id="hd">等高清材质全部载入后再测</label>
 <button class="go" id="run">开始本机测试<span>→</span></button>
 <p class="tiny" id="estimate" aria-live="polite">预览模式需约 1.18 MB 启动资源。载入后取样约 15 秒。已缓存资源会复用。</p>
@@ -49,6 +53,14 @@ const $=id=>document.getElementById(id),mb=n=>(n/1e6).toFixed(2)+' MB',sec=n=>(n
 const steps=[[23,'新华巷末端','新华巷'],[13,'医院家属区入口','医院家属区'],[20,'人民银行家属院','人民银行'],[1,'南郑中学侧门','中学侧门']];
 const delay=ms=>new Promise(done=>setTimeout(done,ms)),frame=()=>new Promise(done=>requestAnimationFrame(done));
 let active=null,last=null;
+const quick=new URLSearchParams(location.search).get('fast')==='1',playRoot=quick?'../fast/?v=271':'../?v=270',version=quick?'2.7.1':'2.7.0';
+$(quick?'combined':'basic').setAttribute('aria-current','page');
+$('edition').textContent='本机测速　/　'+version;
+if(quick)for(const a of document.querySelectorAll('header a,.views a,footer a,#play')){
+ let href=a.getAttribute('href');
+ if(href==='./'||href.startsWith('./#'))a.setAttribute('href','fast.html'+href.slice(2));
+ else if(href.startsWith('../?v=270'))a.setAttribute('href',href.replace('../?v=270',playRoot))
+}
 $('hd').onchange=()=>{$('estimate').textContent=$('hd').checked?'首次约 54 或 82 MB，视浏览器支持的材质而定。建议使用 Wi-Fi。载入后取样约 15 秒。':'预览模式需约 1.18 MB 启动资源。载入后取样约 15 秒。已缓存资源会复用。'};
 function show(msg,hint,pct){
  if($('phase').textContent!==msg)$('phase').textContent=msg;
@@ -79,13 +91,13 @@ async function waitScene(job){
   let w=frame.contentWindow,r;
   try{r=w?.loadReport}catch{throw Error('本机无法打开内嵌漫游，请从右上角直接进入。')}
   if(!r){await delay(100);continue}
-  if(r.version!=='2.7.0')throw Error('页面和场景版本不一致，请刷新页面再试。');
+  if(r.version!==version)throw Error('页面和场景版本不一致，请刷新页面再试。');
   if(r.phase==='error'||r.phase==='interrupted')throw Error('场景启动中断。请检查网络和浏览器的 WebGL 支持，再试一次。');
   if(r.hdStatus==='error'&&job.hd)throw Error('高清资源未能完全载入，本次未计为高清测试。可重新测试以复用已保存的分片。');
   if(w.ready&&w.walkTest){
    if(!job.hiddenHUD){w.document.getElementById('hud').style.display='none';job.hiddenHUD=true}
    if(!job.hd&&r.hdStatus==='paused')return w;
-   if(job.hd&&r.hdStatus==='paused'&&!job.resumed){job.resumed=true;w.document.getElementById('detail25').click()}
+   if(job.hd&&r.hdStatus==='paused'&&!job.resumed){job.resumed=true;w.document.getElementById('detail25').click();w.document.getElementById('pause25')?.click();w.document.getElementById('done25')?.click()}
    if(job.hd&&r.complete&&r.hdStatus==='complete'&&r.hdApplied===r.hdFiles&&r.hdBytes===r.hdSize)return w;
    if(!job.hd&&r.hdStatus==='complete')throw Error('当前页面已经载入高清资源，请选择高清测试。');
   }
@@ -98,7 +110,7 @@ async function waitScene(job){
  }
 }
 function collect(r){
- let o={};for(const k of ['version','readyMs','hdReadyMs','coreBytes','network','cached','retries','failedCache','hdStatus','hdSize','hdBytes','hdParts','hdApplied','hdFiles','profile','quality','store','resolution','complete'])o[k]=r[k];
+ let o={};for(const k of ['version','readyMs','hdReadyMs','requests','transport','coreBytes','network','cached','retries','failedCache','hdStatus','hdSize','hdBytes','hdParts','hdApplied','hdFiles','profile','quality','store','resolution','complete'])o[k]=r[k];
  return o
 }
 async function run(){
@@ -112,7 +124,7 @@ async function run(){
  $('stage').hidden=false;document.body.classList.add('running');
  for(let it of document.querySelectorAll('body>header,body>main,body>footer'))it.inert=true;
  $('halt').focus({preventScroll:true});
- el.src='../?v=270'+(hd?'':'&detail=pause')+'#23';
+ el.src=playRoot+(hd?'':'&detail=pause')+'#23';
  $('stage').insertBefore(el,$('pill'));
  job.watch=setTimeout(()=>{if(active===job)finish('等待时间过长。已核对的分片可在重试时复用。')},hd?900000:130000);
  try{
@@ -159,13 +171,13 @@ function present(d){
  $('counters').replaceChildren(...[['可以走动',sec(L.readyMs)],['高清完成',hd?sec(L.hdReadyMs):'本次暂缓'],['复用本机分片',mb(L.cached)],['读取外部分片',mb(L.network)]].map(([k,v])=>{const el=create('div',k,'stat');el.append(create('b',v));return el}));
  let body=$('rows');body.replaceChildren();
  for(let item of d.rows){
-  const row=create('tr'),name=create('td'),link=create('a',steps.find(e=>e[0]===item.index)[2]);link.href='../?v=270'+(hd?'':'&detail=pause')+'#'+item.index;
+  const row=create('tr'),name=create('td'),link=create('a',steps.find(e=>e[0]===item.index)[2]);link.href=playRoot+(hd?'':'&detail=pause')+'#'+item.index;
   name.append(link);row.append(name,create('td',item.fps.toFixed(1)),create('td',item.p95Ms.toFixed(1)+' ms'),create('td',String(item.longFrames)),create('td',item.resolution.join(' × '),'rescol'));body.append(row)
  }
  const slow=d.rows.slice().sort((a,b)=>a.fps-b.fps)[0],stutter=d.rows.reduce((s,q)=>s+q.longFrames,0);
  $('advice').textContent='本次最低为'+slow.name+'，平均每秒 '+slow.fps.toFixed(1)+' 帧。'+(slow.fps<25||stutter>8?'测试中有明显停顿，建议先用暂缓高清的入口，关闭其他占用内存的页面。':stutter?'有 '+stutter+' 次画面间隔超过 50 毫秒，建议在常用的屏幕方向再测一次。':hd?'四处转头都未记录到超过 50 毫秒的间隔。可从下方进入高清漫游。':'本次没有记录到超过 50 毫秒的间隔。勾选高清再测，可核对材质载入后的表现。');
- $('detail').textContent=(hd?'已应用 '+L.hdApplied+' / '+L.hdFiles+' 项高清资源，核对 '+L.hdParts+' 个高清分片。':'本次仅测启动预览，未加载高清材质。')+'外部分片包括浏览器可能复用的 HTTP 缓存，数值不含页面、重试和传输开销。';
- $('play').href='../?v=270'+(hd&&slow.fps>=25&&stutter<=8?'':'&detail=pause')+'#23';
+ $('detail').textContent=(hd?'已应用 '+L.hdApplied+' / '+L.hdFiles+' 项高清资源，核对 '+L.hdParts+' 个高清分片。':'本次仅测启动预览，未加载高清材质。')+'共发起 '+L.requests+' 次资源请求。外部分片包括浏览器可能复用的 HTTP 缓存，数值不含页面、重试和传输开销。';
+ $('play').href=playRoot+(hd&&slow.fps>=25&&stutter<=8?'':'&detail=pause')+'#23';
  $('result').hidden=false;$('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})
 }
 $('copy').onclick=async()=>{

@@ -275,11 +275,11 @@ async function read25(p,dir,root,attempt){
  const renew=(ms)=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),ms)};
  report.requests++;
  try{
-  renew(root===0?15500:13000);
+  renew(root===0?(dir==='a'?17100:28000):17200);
   let args={signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'default'};
   if(from)args.headers={Range:'bytes='+from+'-'};
   let r=await fetch(roots25[root]+dir+'/'+p.sha+'.bin',args);
-  if(!r.ok){if(r.status===416)partial25.delete(p.sha);throw Error('HTTP '+r.status)}
+  if(!r.ok){if(root>0&&[401,403,429].includes(r.status)){blockedRoots271.add(root);stats271.denied.push([root,r.status])}if(r.status===416)partial25.delete(p.sha);throw Error('HTTP '+r.status)}
   let range=r.status===206;
   if(range){
    if(!from)throw Error('分片起点异常');
@@ -333,7 +333,7 @@ async function get25(p,dir){
   for(let i=0;i<4;i++){
    if(hd)await pausePoint25();
    let prefer=0;
-   let base=routeOrder27[i];
+   let base=routeOrder27[i];if(base&&blockedRoots271.has(base))base=0;
    try{
     buf=await read25(p,dir,base,i);
     if(base!==prefer)report.recoveries=(report.recoveries||0)+1;
@@ -436,7 +436,7 @@ function toggleDownload25(){
 // Same immutable blocks as 2.7.0. Fetch runs of adjacent blocks at once on a cold cache.
 // No data becomes executable or enters the local asset cache before SHA-256 verification.
 const layout271={"each":8,"boot":"9ad66a7a1bd3f8bbe421fe660d6df3010915b62471cd1635c234087ae0f11f70","earth":"296385671fc0c53a9063af738a9fd925b4c0a6544b6b61f2a7d4e60e986ced3f","p":["e58d68937647393852403a8b181c5fdc401593dff51726666759cbc38513b85e","452331bb67efceb1aa3e121915015e2115b7bcb052be2c54deeeb02d083163e2","12b9f2ed044d361bc08275dca5aca3074b6a214a83fc61d2d93b6851c8555dc6","15a3e1724c97c444ff9d29a7083c4c7d90fbba363a9d8ce3c88df592de9bf6b1","5a69e179f2e727d9c3f8c075e21054d48ac10e3d8b3aeaca4df6eaa2f4472921","12cbd13d102343ae7aab7cdb5c514bb785df570cf750041e6113d6e6b66ec9f1","8510cc9f17ac9f43b7132404549ed72c9bd5ed3b6c376388cd6fdb6457f4cf36","ca20ad6185ba9a342618607805bcdfec4c995672ef09f26ccc185b8bc29d6f2b","f86d254592938d6514835f05c66474cd98605a0d6304093e6de837fe09b24548","795941624dfdba0e462ff9e686fba95a1ad257293f981d188a6c046890132d23","cf56283b2e7257e9953627dc917a0faeb628be1b41bd8954f7787f2662eaf3e1","8001b570cdd3dbab9285f374e01cab83c9919a81096441e1f8653df8195c785b","466999c55011224f39f4b0de620b83b0488506f574637a9a5efbde08a5343560","6dccd2a92387906f8e18a9a434c256a9addf26c53cbb2a3e64e02710484ebc66","60a4ad11f07338410935809d766fbd239f0244644e2cfdfca985bfccea852f0a","5ab626f2dc668461d43ad4e818848d0391260940899d97a39976c428037a4f48","ec63168a5b17fdab234a13849464ef891d7eec1f1966bb16c8e1209f13276bf8","8d0a2d1cb7d183e324850a63fdcb80cdf5fc44e0a55a346f5b795744ce29a2e8","a6a6383d424fcc2ad775d828af377c8574000a916c55ce66345f2baeac47335e","d9b781a0a4156c6d40f7182d1282e3e23deb9636ce9a2f44e359c0ecc50b7930","13c8af415d0239c4a1f0e1e3a88651f4c9d8df8aed3b004d7503ce49cea8e33f","8eb007375196bb1ef4c7f48dfbbb4e59c91356395bc9b4d2d88e15c2a46406c0","60aed027a49a3b62df340267db2934e4f45e4f0980c0eca235afe5f61dbd404c","a26bc9ff6de01ee5676e36ce5a7a407767464cf8efbd17a7d202ff50d83ece7b","b8e8887318ae707fa6104f068aa464664e2f53731b896e0371bc5ab2cc12724e","19b176c1d483ad0683d30267e0447e0b3fd4f9255d0c3c6d1d27d2c299f1419a"],"g":["ef713e2b093857fe2f38465851578c6329c528bd629c00e8c4ea651071fb8e69","e5076031450bf2bf81b4ec119bfc03dd5fd95e3744b409447b7b65d0b8a6f5ff","85deb96c3577b6a80e9221457b53f57bccff129aecf08168bfe52a4034316d00","f538dccd46194c6e81e5dedf95a48e704c29a59344e105948d430171fffb6655","7503eae34d317ed350441378ec5a5ba9fe0068c17a2897aac2101bc1b6f9fd0a","905197c8784e6e6e84e7b1cf7099759da9f7e9ccfe88a76092ea1423130d1fa5","6260a36a879c2f187c71f903ed2070659d6b627ab260d4a7b07d490f00203912","2be06a36d33c8ca044e684d87ac54f6fe43c08f58f9bb49d2713ce10f54ff49b","9b1cddbb758526e9a1d4bc24d80e39bb39b2c723ec2ba4da924733627800639a","97b106fb0813ad3c6268fc99107d8985df1f2a450cac9467290831c8a4429fe5","63b22c861a6bc0f5dbe4d0cc2f51681809c7e50e8448db2b8e3546e158dca8bc","4170fdc67bef0807e8668c7812a2bb0d0404f535fb0d6734b17ad26fd3bb592b","97fae36f3005630c558d527065dfcd33d198e1909d3cfd5eb07ca9a3c2ac5a73","87efe79c478d6f5292b56e6458fb4af668f00f4e823c49654c7fb86864279d65","f60b5b9447893ab5625f0c7bdee48fb8d95b19efe3fae85a98a8ccf5f1398202","d97b888c5d5b6fbf8ea669dfa6f0d49f097596bba3b5c88c6762ed48ac5637b8","b3d858536fb78963e7e345b6599fc1f955e02d532f40f2a29808019c729bdac6"]};
-const stats271=report.transport={groups:0,range:0,complete:0,hitBytes:0,damaged:0,groupBytes:0,switched:0,peak:0,partial:0,retriedSize:0,blocked:0};
+const stats271=report.transport={revision:2,parallel:[],denied:[],timeline:[],groups:0,range:0,complete:0,hitBytes:0,damaged:0,groupBytes:0,switched:0,peak:0,partial:0,retriedSize:0,blocked:0};
 const groupMode271=opts26.get('groups')!=='off';
 const pulse271=()=>{if(report.phase==='download')updateCore25();else if(report.phase==='ready')updateMeter25()};
 const count271=(p,dir,cache,stored)=>{
@@ -447,14 +447,33 @@ const count271=(p,dir,cache,stored)=>{
  if(dir==='a'&&!p.later){report.coreBytes+=p.n;report.coreParts++;report.note='';updateCore25(true)}
  else{report.hdBytes+=p.n;report.hdParts++;updateMeter25()}
 };
-const groupsInFlight271=new Set();
+const groupsInFlight271=new Set(),blockedRoots271=new Set();
+const networkProfile271=navigator.connection,smallLink271=!!(networkProfile271?.saveData||/2g/.test(networkProfile271?.effectiveType||'')||networkProfile271?.downlink&&networkProfile271.downlink<1.2);
+let depth271=smallLink271?1:2,countFast271=0;
+const fallbackQueue271=[];let activeFallback271=0;
+function reportSpeed271(ms,n,ok,offset,wait,received){
+ if(stats271.timeline.length<70)stats271.timeline.push([Math.round(ms),n,ok,offset,wait?Math.round(wait):0,received]);
+ let prior=depth271;
+ if(!ok||ms>14800){depth271=1;countFast271=0}
+ else if(ms>7100){depth271=Math.max(1,depth271-1);countFast271=0}
+ else if(n>950000&&ms<5000&&!smallLink271){if(++countFast271>1){depth271=Math.min(3,depth271+1);countFast271=0}}
+ if(depth271!==prior)stats271.parallel.push([Math.round(performance.now()),prior,depth271])
+}
+async function fallback271(p,dir,hd){
+ if(!hd)return get25(p,dir);
+ if(activeFallback271>=2)await new Promise(ok=>fallbackQueue271.push(ok));
+ else activeFallback271++;
+ try{return await get25(p,dir)}
+ finally{if(fallbackQueue271.length)fallbackQueue271.shift()();else activeFallback271--}
+}
+
 function clearPartial271(p){partial25.delete(p.sha)}
 async function contiguous271(pack,start,end,take,hd){
  let list=pack.list,offset=list.slice(0,start).reduce((n,p)=>n+p.n,0),limit=list.slice(0,end).reduce((n,p)=>n+p.n,0);
  let p=list[start],idx=start,prefix=partial25.get(p.sha),pos=prefix?.length||0,block=new Uint8Array(p.n);
  if(pos>=p.n){pos=0;prefix=null;clearPartial271(p)}
  if(pos)block.set(prefix);let first=offset+pos,tail=limit-1;
- const range=first>0||limit!==pack.size,ctl=new AbortController();
+ const began=performance.now();let headersMs=0;const range=first>0||limit!==pack.size,ctl=new AbortController();
  const options={cache:range?'no-store':'default',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal};
  if(range){options.headers={Range:'bytes='+first+'-'+tail};stats271.range++}
  let clock,reader,succeeded=false,received=0,initialPrefix=pos;
@@ -488,8 +507,8 @@ async function contiguous271(pack,start,end,take,hd){
  }
  try{
   report.requests++;stats271.groups++;groupsInFlight271.add(ctl);stats271.peak=Math.max(stats271.peak,groupsInFlight271.size);
-  renew(hd?10700:5700);
-  let response=await fetch(pack.path,options);
+  renew(hd?(depth271===1?49000:30500):(smallLink271?18500:10900));
+  let response=await fetch(pack.path,options);headersMs=performance.now()-began;
   if(!response.ok)throw Error('HTTP '+response.status);
   if(range){
    const field=response.headers.get('Content-Range');
@@ -502,18 +521,20 @@ async function contiguous271(pack,start,end,take,hd){
   if(response.body?.getReader){
    reader=response.body.getReader();
    while(true){
-    await pause();renew(hd?15400:8300);
+    await pause();renew(hd?36200:16000);
     let {done,value}=await reader.read();clearTimeout(clock);
     if(done)break;
     await consume(value)
    }
   }else{
-   renew(hd?42000:23000);await consume(new Uint8Array(await response.arrayBuffer()))
+   renew(hd?73000:26000);await consume(new Uint8Array(await response.arrayBuffer()))
   }
   if(idx!==end||pos)throw Error('合并包传输中断');
   stats271.complete++;succeeded=true
  }finally{
   clearTimeout(clock);groupsInFlight271.delete(ctl);
+  if(hd)reportSpeed271(performance.now()-began,limit-first,succeeded,first,headersMs,received);
+  else stats271.boot=[Math.round(performance.now()-began),Math.round(headersMs),received];
   if(!succeeded){
    ctl.abort();
    if(reader)reader.cancel().catch(()=>{});
@@ -557,7 +578,7 @@ async function gather271(pack,needed,deliver){
    if(hd)await pausePoint25();
    if(!left.length||failure)break;
    let p=left.shift();
-   try{take(p,await get25(p,pack.dir))}
+   try{take(p,await fallback271(p,pack.dir,hd))}
    catch(e){failure=e}
   }
  }));
@@ -578,7 +599,7 @@ async function getTerrain271(){
  await gather271(pack,data.filter(p=>!pendingEarth26.has(p.sha)),(p,b)=>pendingEarth26.set(p.sha,b))
 }
 const slim27=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
-const depth271=slim27?1:3,lead271=slim27?2:5,wide271=layout271.each;
+const lead271=slim27?2:5,wide271=layout271.each;
 let head27=0,failedPrefetch27=false;
 const running271=new Set(),attempted271=new Set();
 function prepareGroup271(k){
